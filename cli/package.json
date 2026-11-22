@@ -2,6 +2,12 @@
   "name": "kodeui",
   "version": "0.1.0",
   "description": "KodeUI: design components Claude can install. One command gives Claude Code all 11 components.",
+  "license": "MIT",
+  "author": "Ali Furqan (https://kodeui.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/furqan4545/kodeui.git"
+  },
   "type": "module",
   "bin": {
     "kodeui": "bin/kodeui.mjs"
@@ -9,7 +15,8 @@
   "files": [
     "bin",
     "skill",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "engines": {
     "node": ">=18"

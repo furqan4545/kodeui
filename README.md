@@ -90,4 +90,4 @@ Notes:
 
 ## Licence
 
-Licence: not chosen yet.
+MIT. See [LICENSE](LICENSE).
