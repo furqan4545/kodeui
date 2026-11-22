@@ -150,60 +150,92 @@ a { color: inherit; }
 .sc-note a { color: var(--ku-link); }
 @media (max-width: 760px) { .sc-code-row { flex-wrap: wrap; } .sc-code-label { width: 100%; } }
 
-/* ---------------------------------------------------------------- GlowCopy: a command in a Glow Card that fills with light when copied */
-.ku-glow-card.sc-gcopy { --ku-glow-card-bg: var(--ku-night); --ku-glow-card-bg-hover: #0b1511; width: 100%; }
+/* ---------------------------------------------------------------- GlowCopy: a command in a Glow Card; copying it is a drop falling into water */
+.ku-glow-card.sc-gcopy { --ku-glow-card-bg: var(--ku-night); --ku-glow-card-bg-hover: #0b1511; width: 100%; max-width: 100%; min-width: 0; }
 .ku-glow-card.sc-gcopy > .ku-glow-card__body {
-  position: relative; isolation: isolate; overflow: hidden;
+  position: relative; isolation: isolate; overflow: hidden; min-width: 0;
   flex-direction: row; align-items: center; justify-content: space-between; gap: 10px;
 }
-.sc-gcopy code { position: relative; z-index: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ku-text); }
+.sc-side-foot > * { min-width: 0; }
+.sc-gcopy code { position: relative; z-index: 1; flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ku-text); }
 .sc-gcopy code i { font-style: normal; color: var(--ku-text-3); margin-right: 10px; user-select: none; }
-.sc-gcopy-label { position: relative; z-index: 1; flex: none; display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--ku-fern); }
-.sc-gcopy-label svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* both labels sit in one grid cell, so the box keeps the width of the wider one */
+.sc-gcopy-label { position: relative; z-index: 1; flex: none; display: inline-grid; font-weight: 600; color: var(--ku-fern); }
+.sc-gcopy-label > span {
+  grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  transition: opacity .25s ease, filter .25s ease, transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+.sc-gcopy-done { opacity: 0; filter: blur(4px); transform: translateY(4px); }
+.sc-gcopy-label.is-done .sc-gcopy-idle { opacity: 0; filter: blur(4px); transform: translateY(-4px); }
+.sc-gcopy-label.is-done .sc-gcopy-done { opacity: 1; filter: none; transform: none; }
+.sc-gcopy-done svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .sc-gcopy--sm > .ku-glow-card__body { padding: 7px 9px 7px 11px; }
 .sc-gcopy--sm code { font: 12px/18px ui-monospace, 'SF Mono', Menlo, monospace; }
 .sc-gcopy--sm .sc-gcopy-label { font-size: 11px; }
+.sc-gcopy--sm .sc-gcopy-label > span { justify-content: flex-end; }
 
 .sc-gcopy--lg > .ku-glow-card__body { padding: 16px 16px 16px 20px; gap: 14px; }
 .sc-gcopy--lg code { font: 500 17px/1.2 ui-monospace, 'SF Mono', Menlo, monospace; }
 .sc-gcopy--lg .sc-gcopy-label {
-  height: 32px; padding: 0 14px; border-radius: 9999px; font-size: 13px;
+  height: 32px; padding: 0 14px; border-radius: 9999px; font-size: 13px; align-items: center;
   background: var(--ku-fern); color: #06100b; transition: background-color .15s;
 }
 .sc-gcopy--lg:hover .sc-gcopy-label { background: #7ff0a6; }
 
-/* the flare: brighter, wider bloom while the light runs */
+/* the flare: brighter, wider bloom on the border while the water moves */
 .ku-glow-card.sc-gcopy.is-burst::before { opacity: .95; filter: blur(20px); }
 
-/* the light: a soft fill sweeping left to right, with a bright front running ahead of it */
-.sc-gcopy-light { position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit; }
-.sc-gcopy-fill {
-  position: absolute; inset: 0; border-radius: inherit;
-  background: linear-gradient(90deg, rgba(77, 168, 255, .10), rgba(94, 224, 138, .22) 55%, rgba(60, 214, 196, .30));
-  clip-path: inset(0 100% 0 0);
-  animation: sc-gcopy-fill 1.4s forwards;
+/* the drop: a droplet falls in (0.14 s), splashes, and three rings ripple out to the farthest corner */
+.sc-drop { position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit; }
+.sc-drop > span { position: absolute; left: var(--x); top: var(--y); border-radius: 50%; transform: translate(-50%, -50%) scale(0); opacity: 0; }
+.sc-drop-fall {
+  width: 6px; height: 9px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 40% 35%, #f4fff9, rgba(170, 245, 230, .9) 55%, rgba(60, 214, 196, .6));
+  box-shadow: 0 0 8px rgba(120, 240, 220, .7);
+  animation: sc-drop-fall .14s cubic-bezier(.55, 0, 1, .45) forwards;
 }
-@keyframes sc-gcopy-fill {
-  0% { clip-path: inset(0 100% 0 0); opacity: 1; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
-  42% { clip-path: inset(0 0 0 0); opacity: 1; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
-  100% { clip-path: inset(0 0 0 0); opacity: 0; }
+@keyframes sc-drop-fall {
+  0% { opacity: 1; transform: translate(-50%, calc(-50% - var(--y) - 10px)) scale(1); }
+  92% { opacity: 1; transform: translate(-50%, -50%) scale(1, 1.15); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6, .5); }
 }
-.sc-gcopy-front {
-  position: absolute; top: -30%; bottom: -30%; left: -72px; width: 72px;
-  background: linear-gradient(90deg, transparent, rgba(230, 243, 106, .10) 30%, rgba(236, 255, 214, .55) 72%, transparent);
-  filter: blur(8px); mix-blend-mode: screen; transform: skewX(-16deg);
-  animation: sc-gcopy-front .62s cubic-bezier(.22, 1, .36, 1) forwards;
+.sc-drop-splash {
+  width: 22px; height: 22px;
+  background: radial-gradient(circle closest-side, #f2fff7, rgba(170, 245, 230, .85) 35%, rgba(60, 214, 196, .35) 65%, transparent);
+  animation: sc-drop-splash .5s cubic-bezier(.15, .7, .25, 1) .13s forwards;
 }
-@keyframes sc-gcopy-front {
-  0% { left: -72px; opacity: 1; }
-  80% { opacity: .9; }
-  100% { left: calc(100% + 8px); opacity: 0; }
+@keyframes sc-drop-splash {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(.15); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
 }
-.sc-gcopy-label.is-done { animation: sc-gcopy-done .35s cubic-bezier(.22, 1, .36, 1); }
-@keyframes sc-gcopy-done { from { opacity: 0; filter: blur(4px); transform: translateY(3px) scale(.96); } to { opacity: 1; filter: none; transform: none; } }
+.sc-drop-ring {
+  width: calc(var(--r) * 2); height: calc(var(--r) * 2);
+  background: radial-gradient(circle closest-side, transparent 0 84%, rgba(170, 245, 230, .75) 91%, rgba(94, 224, 138, .35) 95%, transparent 99%);
+  animation: sc-drop-ring 1.05s cubic-bezier(.12, .7, .25, 1) .14s forwards;
+  --ring-o: .9;
+}
+.sc-drop-ring:nth-of-type(3) { animation-delay: .30s; --ring-o: .6; }
+.sc-drop-ring:nth-of-type(4) { animation-delay: .46s; --ring-o: .4; }
+@keyframes sc-drop-ring {
+  0% { opacity: var(--ring-o); transform: translate(-50%, -50%) scale(.02); }
+  70% { opacity: calc(var(--ring-o) * .55); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+/* the water the rings move through: a soft sea-glass tint spreading from the drop */
+.sc-drop-wash {
+  width: calc(var(--r) * 2); height: calc(var(--r) * 2);
+  background: radial-gradient(circle closest-side, rgba(60, 214, 196, .26), rgba(94, 224, 138, .12) 50%, transparent 80%);
+  animation: sc-drop-wash 1.25s cubic-bezier(.2, .7, .25, 1) .14s forwards;
+}
+@keyframes sc-drop-wash {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.1); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .sc-gcopy-light, .sc-gcopy-label.is-done { display: contents; animation: none; }
-  .sc-gcopy-fill, .sc-gcopy-front { display: none; }
+  .sc-drop { display: none; }
+  .sc-gcopy-label > span { transition: none; }
 }
