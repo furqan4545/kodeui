@@ -21,6 +21,11 @@ const CSS = `
 .ku-demo-ai-annot .sc-annot { max-width: 440px; }
 @media (max-width: 760px) { .ku-demo-ai-annot { padding-left: 22%; margin-top: 44px; } }
 @media (max-width: 760px) { .ku-demo-ai-title { font-size: 28px; } }
+/* one page scroll on a phone, not a box inside the page */
+@media (max-width: 760px) {
+  .ku-demo-ai { position: relative; inset: auto; overflow: visible; }
+  .ku-demo-ai-content { min-height: 640px; }
+}
 `;
 
 const stroke = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;

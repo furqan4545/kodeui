@@ -106,18 +106,15 @@ const CSS = `
 .ku-demo-gr-orb svg { width: 14px; height: 14px; }
 .ku-demo-gr-form { width: 100%; max-width: 874px; }
 .ku-demo-gr-spark { color: var(--ku-fern); }
-.ku-demo-gr-pills {
-  display: flex; gap: 10px; width: 100%; overflow: hidden; position: relative;
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 96px), transparent calc(100% - 44px));
-          mask-image: linear-gradient(90deg, #000 calc(100% - 96px), transparent calc(100% - 44px));
-}
+/* idea pills wrap onto a second row instead of being cut off at the edge */
+.ku-demo-gr-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; position: relative; }
 .ku-demo-gr-pill {
   flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 9999px;
   background-color: var(--ku-surface-high); border: 1px solid var(--ku-outline); color: var(--ku-text); font-weight: 500; cursor: pointer;
 }
 .ku-demo-gr-pill i { width: 14px; height: 14px; border-radius: 4px; }
 .ku-demo-gr-gallery {
-  width: 100%; max-width: 874px; margin-top: 120px; position: relative; z-index: 1; box-sizing: border-box;
+  width: 100%; max-width: 874px; margin-top: 64px; position: relative; z-index: 1; box-sizing: border-box;
   background-color: var(--ku-surface); border: 1px solid var(--ku-outline); border-radius: 24px; padding: 20px 32px 32px;
 }
 .ku-demo-gr-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -130,10 +127,16 @@ const CSS = `
 .ku-demo-gr-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 20px; }
 .ku-demo-gr-card { height: 120px; border-radius: 16px; border: 1px solid var(--ku-outline); background-color: var(--ku-surface-high); }
 @media (max-width: 760px) {
+  /* one page scroll on a phone, not a box inside the page */
+  .ku-demo-gr { position: relative; inset: auto; min-height: 640px; }
+  .ku-demo-gr-scroll { position: relative; inset: auto; overflow: visible; }
   .ku-demo-gr-main { padding-top: 150px; }
   .ku-demo-gr-h { font-size: 28px; }
   .ku-demo-gr-head { flex-wrap: wrap; }
   .ku-demo-gr-gallery { padding: 20px 16px 24px; }
+  /* one row of buttons in the prompt box: drop "Quick mode" */
+  .ku-demo-gr .ku-aurora-input__actions { flex-wrap: nowrap; }
+  .ku-demo-gr-quick { display: none; }
 }
 `;
 
@@ -366,7 +369,7 @@ export default function GlassRevealDemo() {
                 leftActions={<AuroraInputAction round aria-label="Attach a file">{icons.attach}</AuroraInputAction>}
                 rightActions={
                   <>
-                    <AuroraInputAction>Quick mode {icons.chevron}</AuroraInputAction>
+                    <AuroraInputAction className="ku-demo-gr-quick">Quick mode {icons.chevron}</AuroraInputAction>
                     <AuroraInputAction round aria-label="Speak your idea">{icons.mic}</AuroraInputAction>
                     <AuroraInputAction><span className="ku-demo-gr-spark">{icons.sprout}</span>Grow it</AuroraInputAction>
                   </>

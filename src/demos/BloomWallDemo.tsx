@@ -16,8 +16,9 @@ import { useDemoParams, useSpeed } from '../showcase/speed';
 
 const CSS = `
 .bwd-root { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
-.bwd-content { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; align-items: center; padding: 212px 24px 32px; }
-.bwd-hero { position: relative; display: flex; justify-content: center; }
+/* the hero sits in the middle of the stage (the pill floats 62 px above the title), the hint at the bottom */
+.bwd-content { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; align-items: center; padding: 96px 24px 32px; }
+.bwd-hero { position: relative; display: flex; justify-content: center; margin-top: auto; }
 .bwd-pill {
   position: absolute; bottom: calc(100% + 24px); left: 50%; transform: translateX(-50%);
   display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; cursor: pointer;
@@ -48,7 +49,7 @@ const CSS = `
   box-shadow: inset 0 1px 0 rgba(232, 241, 235, .3), inset 0 -1px 0 rgba(0, 0, 0, .26), 0 12px 32px -6px rgba(0, 0, 0, .56);
 }
 .bwd-root.is-open .bwd-title { text-shadow: 0 2px 18px rgba(2, 6, 4, .88), 0 0 36px rgba(2, 6, 4, .74); }
-@media (max-width: 760px) { .bwd-content { padding-top: 150px; } .bwd-title { font-size: 28px; } }
+@media (max-width: 760px) { .bwd-title { font-size: 28px; } }
 `;
 
 export default function BloomWallDemo() {

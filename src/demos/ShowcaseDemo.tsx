@@ -256,7 +256,7 @@ export default function ShowcaseDemo() {
                     placeholder="Describe an idea, or click the mic and say it"
                     aria-label="Describe an idea"
                     leftActions={<AuroraInputAction round aria-label="Add a file">{icons.add}</AuroraInputAction>}
-                    rightActions={<AuroraInputAction>Quick mode {icons.chevron}</AuroraInputAction>}
+                    rightActions={<AuroraInputAction className="ku-show-quick">Quick mode {icons.chevron}</AuroraInputAction>}
                     trailingActions={<AuroraInputAction>{icons.drop}Surprise me</AuroraInputAction>}
                   />
                 </div>

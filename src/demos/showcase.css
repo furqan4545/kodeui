@@ -77,12 +77,8 @@
 .ku-show-form { width: 100%; max-width: 874px; }
 .ku-show-drop { color: var(--ku-lagoon, #4da8ff); }
 
-/* idea pills: a row that fades out at the right edge */
-.ku-show-pills {
-  display: flex; gap: 10px; width: 100%; overflow: hidden; position: relative;
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 96px), transparent calc(100% - 44px));
-          mask-image: linear-gradient(90deg, #000 calc(100% - 96px), transparent calc(100% - 44px));
-}
+/* idea pills: they wrap onto a second row instead of being cut off at the edge */
+.ku-show-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; position: relative; }
 .ku-show-pill {
   flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; margin: 0; border-radius: 9999px;
   background-color: var(--ku-surface-high, #192620); border: 1px solid var(--ku-outline, #24342c);
@@ -92,7 +88,7 @@
 
 /* gallery panel */
 .ku-show-gallery {
-  width: 100%; max-width: 874px; margin-top: 120px; position: relative; z-index: 1;
+  width: 100%; max-width: 874px; margin-top: 64px; position: relative; z-index: 1;
   background-color: var(--ku-surface, #131e18); border: 1px solid var(--ku-outline, #24342c); border-radius: 24px;
   padding: 20px 32px 32px;
 }
@@ -153,8 +149,17 @@
   .ku-show-panel { margin: 8px; }
   .ku-show-main { padding-top: 150px; }
   .ku-show-h { font-size: 28px; }
-  .ku-show .ku-aurora-input__actions { flex-wrap: wrap; row-gap: 8px; }
+  /* the prompt box keeps one row of buttons: the narrow app drops "Quick mode" */
+  .ku-show .ku-aurora-input__actions { flex-wrap: nowrap; }
   .ku-show .ku-aurora-input__action { white-space: nowrap; }
+  .ku-show .ku-show-quick { display: none; }
   .ku-show-head { flex-wrap: wrap; }
   .ku-show-gallery { padding: 20px 16px 24px; }
+}
+
+/* ---------------------------------------------------------------- phones: one page scroll, not a box inside the page */
+@media (max-width: 760px) {
+  .ku-show { position: relative; inset: auto; min-height: 640px; }
+  .ku-show-layout { height: auto; min-height: 640px; }
+  .ku-show-scroll { position: relative; inset: auto; overflow: visible; }
 }

@@ -23,10 +23,10 @@ export const GROUPS = ['Start', 'Backgrounds', 'Cards and inputs', 'Text', 'Voic
 
 export const ENTRIES: Entry[] = [
   { id: 'install', name: 'Install', group: 'Start', kind: 'doc',
-    blurb: 'One command gives your Claude all 11 components.',
+    blurb: 'Set it up in Claude Code, in the Claude app, or copy components by hand.',
     load: () => import('../demos/InstallDemo') },
   { id: 'showcase', name: 'Showcase', group: 'Start', kind: 'kit',
-    blurb: 'Every component on one page. Hover the chip above the title.',
+    blurb: 'An example app built from every component. Hover the chip above the title.',
     load: () => import('../demos/ShowcaseDemo') },
 
   { id: 'bloom-wall', name: 'Bloom Wall', group: 'Backgrounds', kind: 'study',

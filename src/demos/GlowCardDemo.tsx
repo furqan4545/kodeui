@@ -11,8 +11,10 @@ import { Annotation } from '../showcase/Annotation';
 
 const CSS = `
 .ku-demo-gc { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px 16px; overflow: hidden; }
+/* the app is just its sidebar; the note sits on the stage beside it, so there is no empty main pane */
+.ku-demo-gc-row { display: flex; align-items: flex-end; height: min(780px, 100%); max-width: 100%; }
 .ku-demo-gc-window {
-  display: flex; width: min(640px, 100%); height: min(780px, 100%);
+  display: flex; flex: none; height: 100%;
   background: var(--ku-surface); border: 1px solid var(--ku-outline); border-radius: 18px; overflow: hidden;
   font-size: 14px; line-height: 20px; color: var(--ku-text);
   box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .6);
@@ -30,11 +32,10 @@ const CSS = `
 .ku-demo-gc-bottom svg { width: 15px; height: 15px; opacity: .75; }
 .ku-demo-gc-account { position: relative; margin: 0 8px 12px; height: 36px; flex: none; border-radius: 10px; border: 1px solid var(--ku-outline); display: flex; align-items: center; gap: 8px; padding: 0 10px; font-size: 12px; color: var(--ku-text-2); }
 .ku-demo-gc-account i { width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(135deg, #4f7a5c, #1d2d24); }
-.ku-demo-gc-main { flex: 1; min-width: 0; margin: 8px 8px 8px 0; border-radius: 16px; background: var(--ku-panel); border: 1px solid var(--ku-outline); display: flex; flex-direction: column; justify-content: flex-end; padding: 0 28px 212px 64px; }
-.ku-demo-gc-main .sc-annot { max-width: 220px; }
+.ku-demo-gc-aside { flex: none; width: 300px; padding: 0 0 220px 64px; }
+.ku-demo-gc-aside .sc-annot { max-width: 220px; }
 @media (max-width: 560px) {
-  .ku-demo-gc-main { display: none; }
-  .ku-demo-gc-window { width: 236px; }
+  .ku-demo-gc-aside { display: none; }
 }
 `;
 
@@ -64,37 +65,39 @@ export default function GlowCardDemo() {
   return (
     <div className="ku-demo-gc" ref={root}>
       <style>{CSS}</style>
-      <div className="ku-demo-gc-window">
-        <nav className="ku-demo-gc-nav" aria-label="Example app">
-          <div className="ku-demo-gc-lockup"><Logo size={22} title="" />kodeui</div>
-          <div className="ku-demo-gc-list">
-            <div className="ku-demo-gc-label">Explore</div>
-            <div className="ku-demo-gc-item">{icons.sprout}Garden</div>
-            <div className="ku-demo-gc-item">{icons.hourglass}Recent</div>
-            <div className="ku-demo-gc-label">Build</div>
-            <div className="ku-demo-gc-item is-on">{icons.newIdea}New idea</div>
-            <div className="ku-demo-gc-item">{icons.layers}My ideas</div>
-            <div className="ku-demo-gc-item">{icons.picture}Gallery</div>
-            <div className="ku-demo-gc-label">Manage</div>
-            <div className="ku-demo-gc-item">{icons.bars}Usage</div>
-            <div className="ku-demo-gc-item">{icons.book}Docs</div>
-          </div>
-
-          <div className="ku-demo-gc-promo" ref={card} onMouseEnter={() => setFound(true)} onFocus={() => setFound(true)}>
-            <GlowCard hovered={hovered} aria-label="KodeUI 1.0: 11 design components, free">
-              <GlowCardTitle>KodeUI 1.0</GlowCardTitle>
-              <GlowCardText>11 design components, free. Copy them into your app.</GlowCardText>
-            </GlowCard>
-          </div>
-          <div className="ku-demo-gc-bottom" aria-hidden="true">
-            <span>{icons.moon}</span>
-            <span>{icons.leaf}</span>
-            <span>{icons.search}</span>
-            <span>{icons.sliders}</span>
-          </div>
-          <div className="ku-demo-gc-account"><i />you@example.com</div>
-        </nav>
-        <div className="ku-demo-gc-main">
+      <div className="ku-demo-gc-row">
+        <div className="ku-demo-gc-window">
+          <nav className="ku-demo-gc-nav" aria-label="Example app">
+            <div className="ku-demo-gc-lockup"><Logo size={22} title="" />kodeui</div>
+            <div className="ku-demo-gc-list">
+              <div className="ku-demo-gc-label">Explore</div>
+              <div className="ku-demo-gc-item">{icons.sprout}Garden</div>
+              <div className="ku-demo-gc-item">{icons.hourglass}Recent</div>
+              <div className="ku-demo-gc-label">Build</div>
+              <div className="ku-demo-gc-item is-on">{icons.newIdea}New idea</div>
+              <div className="ku-demo-gc-item">{icons.layers}My ideas</div>
+              <div className="ku-demo-gc-item">{icons.picture}Gallery</div>
+              <div className="ku-demo-gc-label">Manage</div>
+              <div className="ku-demo-gc-item">{icons.bars}Usage</div>
+              <div className="ku-demo-gc-item">{icons.book}Docs</div>
+            </div>
+  
+            <div className="ku-demo-gc-promo" ref={card} onMouseEnter={() => setFound(true)} onFocus={() => setFound(true)}>
+              <GlowCard hovered={hovered} aria-label="KodeUI 1.0: 11 design components, free">
+                <GlowCardTitle>KodeUI 1.0</GlowCardTitle>
+                <GlowCardText>11 design components, free. Copy them into your app.</GlowCardText>
+              </GlowCard>
+            </div>
+            <div className="ku-demo-gc-bottom" aria-hidden="true">
+              <span>{icons.moon}</span>
+              <span>{icons.leaf}</span>
+              <span>{icons.search}</span>
+              <span>{icons.sliders}</span>
+            </div>
+            <div className="ku-demo-gc-account"><i />you@example.com</div>
+          </nav>
+        </div>
+        <div className="ku-demo-gc-aside">
           <Annotation
             root={root}
             target={card}

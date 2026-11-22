@@ -14,8 +14,9 @@ import { BlurInText } from '../components/kodeui/blur-in-text';
 import { useDemoParams } from '../showcase/speed';
 
 const scroller: CSSProperties = { position: 'absolute', inset: 0, overflowX: 'hidden', overflowY: 'auto' };
-const content: CSSProperties = { position: 'relative', minHeight: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '0 24px 32px' };
-const column: CSSProperties = { width: '100%', maxWidth: 874, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24, paddingTop: 'clamp(150px, 20vw, 212px)' };
+// the chip and headline sit in the middle of the stage, a little above centre (the chip floats 62 px above the headline)
+const content: CSSProperties = { position: 'relative', minHeight: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 24px 64px' };
+const column: CSSProperties = { width: '100%', maxWidth: 874, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24, paddingTop: 62 };
 const titleRow: CSSProperties = { display: 'flex', justifyContent: 'center', width: '100%' };
 const titleWrap: CSSProperties = { position: 'relative', display: 'flex', justifyContent: 'center' };
 const chipPlace: CSSProperties = { position: 'absolute', bottom: 'calc(100% + 24px)', left: '50%', transform: 'translateX(-50%)' };

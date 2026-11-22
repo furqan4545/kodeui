@@ -16,8 +16,7 @@ const ASKS = [
 const CSS = `
 .sc-install { position: absolute; inset: 0; overflow: auto; }
 .sc-install-in { max-width: 860px; margin: 0 auto; padding: 56px 28px 64px; }
-.sc-install-eyebrow { color: var(--ku-fern); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-.sc-install h2 { margin: 10px 0 10px; font: 400 40px/1.12 var(--ku-font-display); letter-spacing: -.02em; color: var(--ku-text); }
+.sc-install h2 { margin: 0 0 10px; font: 400 40px/1.12 var(--ku-font-display); letter-spacing: -.02em; color: var(--ku-text); }
 .sc-install-lede { margin: 0 0 30px; color: var(--ku-text-2); font-size: 16px; max-width: 560px; }
 .sc-install-cmd { max-width: 560px; }
 .sc-cmd { display: flex; align-items: center; gap: 14px; padding: 16px 16px 16px 20px; }
@@ -55,12 +54,14 @@ const CSS = `
 .sc-install-card p { margin: 0; color: var(--ku-text-2); font-size: 13.5px; flex: 1; }
 .sc-install-card .sc-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 8px 8px 12px; border-radius: 10px; background: var(--ku-night); border: 1px solid var(--ku-outline); }
 .sc-install-card .sc-line code { white-space: normal; overflow-wrap: break-word; line-height: 1.45; }
-.sc-install-card .sc-copy { height: 28px; padding: 0 10px; font-size: 12px; }
+.sc-install-card .sc-copy { height: 32px; padding: 0 12px; font-size: 12px; }
 .sc-download { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 13px; background: var(--ku-surface-highest); border: 1px solid var(--ku-outline-strong); color: var(--ku-text); }
 .sc-download:hover { border-color: var(--ku-fern); }
 .sc-install-foot { margin-top: 34px; color: var(--ku-text-3); font-size: 13px; }
 @media (max-width: 760px) {
-  .sc-install-in { padding: 36px 16px 48px; }
+  /* plain page content on a phone (the stage drops its frame): the page scrolls, not a box */
+  .sc-install { position: static; overflow: visible; }
+  .sc-install-in { padding: 24px 0 32px; }
   .sc-install h2 { font-size: 30px; }
   .sc-steps, .sc-install-cards { grid-template-columns: 1fr; }
   .sc-cmd code { font-size: 15px; }
@@ -94,7 +95,6 @@ export default function InstallDemo() {
     <div className="sc-install">
       <style>{CSS}</style>
       <div className="sc-install-in">
-        <div className="sc-install-eyebrow">Install</div>
         <BlurInText as="h2" text="Give your Claude all 11 components" />
         <p className="sc-install-lede">One command installs the KodeUI skill. Then you just ask Claude for what you want, and it adds the component to your app.</p>
 

@@ -25,8 +25,9 @@ const CSS = `
     radial-gradient(50% 45% at 85% 12%, rgba(157, 139, 247, .1), transparent 70%),
     var(--ku-panel, #0e1712);
 }
-.rrd-content { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; align-items: center; padding: 212px 24px 32px; }
-.rrd-hero { position: relative; display: flex; justify-content: center; }
+/* the hero sits in the middle of the stage (the pill floats 62 px above the title), the hint at the bottom */
+.rrd-content { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; align-items: center; padding: 96px 24px 32px; }
+.rrd-hero { position: relative; display: flex; justify-content: center; margin-top: auto; }
 .rrd-pill {
   position: absolute; bottom: calc(100% + 24px); left: 50%; transform: translateX(-50%);
   display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; cursor: pointer;
@@ -40,7 +41,7 @@ const CSS = `
 .rrd-title { margin: 0; text-align: center; color: var(--ku-text, #e8f1eb); font: 300 36px/1.2 var(--ku-font-display, serif); letter-spacing: -.01em; }
 .rrd-hint { margin-top: auto; color: var(--ku-text-3, #6e8579); font-size: 12px; text-align: center; }
 .rrd-hint kbd { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border: 1px solid var(--ku-outline-strong, #33463c); border-radius: 5px; font: 600 10px/1 var(--ku-font, inherit); color: var(--ku-text-2, #a2b6aa); }
-@media (max-width: 760px) { .rrd-content { padding-top: 150px; } .rrd-title { font-size: 28px; } }
+@media (max-width: 760px) { .rrd-title { font-size: 28px; } }
 `;
 
 export default function RingRevealDemo() {

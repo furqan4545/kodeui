@@ -127,6 +127,16 @@ export default function App() {
 
   useEffect(() => { document.title = `${entry.name} · KodeUI`; }, [entry]);
 
+  // On a phone the links are one sideways row: bring the current page's link to the middle of it.
+  useEffect(() => {
+    if (!window.matchMedia('(max-width: 760px)').matches) return;
+    const nav = document.querySelector<HTMLElement>('.sc-nav');
+    const link = nav?.querySelector<HTMLElement>('.sc-link.is-on');
+    if (!nav || !link) return;
+    const n = nav.getBoundingClientRect(), l = link.getBoundingClientRect();
+    nav.scrollTo({ left: nav.scrollLeft + (l.left - n.left) - (n.width - l.width) / 2, behavior: 'smooth' });
+  }, [entry]);
+
   const { Demo } = demoFor(entry);
 
   return (
@@ -174,7 +184,7 @@ export default function App() {
               <button type="button" className={'sc-btn' + (slow ? ' is-on' : '')} onClick={() => setSlow((s) => !s)} title="Slow motion (S)" aria-pressed={slow}>0.25×</button>
             </div>}
           </header>
-          <section className={'sc-stage' + (tab === 'code' ? ' is-code' : '')}>
+          <section className={'sc-stage' + (entry.kind === 'doc' ? ' is-doc' : '') + (tab === 'code' ? ' is-code' : '')}>
             {tab === 'preview' ? (
               <Suspense fallback={<div className="sc-loading" />}>
                 <Demo key={`${entry.id}-${replay}`} />
