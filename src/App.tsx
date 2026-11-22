@@ -3,6 +3,7 @@ import { Logo } from './brand/Logo';
 import { DEV_ENTRIES, ENTRIES, GROUPS, type DemoModule, type Entry } from './showcase/registry';
 import { SpeedContext } from './showcase/speed';
 import { INSTALL_COMMAND } from './demos/InstallDemo';
+import { GlowCopy } from './showcase/GlowCopy';
 
 // sidebar id -> the name the add command takes
 const CLI_NAMES: Record<string, string> = {
@@ -92,19 +93,6 @@ function CodeView({ entry }: { entry: Entry }) {
   );
 }
 
-function InstallChip() {
-  const [copied, setCopied] = useState(false);
-  const copy = () => {
-    navigator.clipboard?.writeText(INSTALL_COMMAND).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1400); }, () => {});
-  };
-  return (
-    <button type="button" className="sc-chip-cmd" onClick={copy} title="Copy the install command">
-      <code>{INSTALL_COMMAND}</code>
-      <span>{copied ? 'Copied' : 'Copy'}</span>
-    </button>
-  );
-}
-
 export default function App() {
   const [id, setId] = useState(routeId);
   const [replay, setReplay] = useState(0);
@@ -166,7 +154,7 @@ export default function App() {
             ))}
           </nav>
           <div className="sc-side-foot">
-            <InstallChip />
+            <GlowCopy text={INSTALL_COMMAND} size="sm" />
             <span>kodeui.com · 11 components, free</span>
           </div>
         </aside>

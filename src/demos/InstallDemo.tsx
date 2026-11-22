@@ -3,7 +3,7 @@
  */
 import { useState } from 'react';
 import { BlurInText } from '../components/kodeui/blur-in-text';
-import { GlowCard } from '../components/kodeui/glow-card';
+import { GlowCopy } from '../showcase/GlowCopy';
 
 export const INSTALL_COMMAND = 'npx kodeui@latest';
 
@@ -20,7 +20,6 @@ const CSS = `
 .sc-install h2 { margin: 10px 0 10px; font: 400 40px/1.12 var(--ku-font-display); letter-spacing: -.02em; color: var(--ku-text); }
 .sc-install-lede { margin: 0 0 30px; color: var(--ku-text-2); font-size: 16px; max-width: 560px; }
 .sc-install-cmd { max-width: 560px; }
-.sc-install-cmd .ku-glow-card__body { padding: 0; width: 100%; cursor: default; }
 .sc-cmd { display: flex; align-items: center; gap: 14px; padding: 16px 16px 16px 20px; }
 .sc-cmd code { flex: 1; font: 500 17px/1.2 ui-monospace, 'SF Mono', Menlo, monospace; color: var(--ku-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sc-cmd code i { font-style: normal; color: var(--ku-text-3); margin-right: 10px; user-select: none; }
@@ -99,12 +98,7 @@ export default function InstallDemo() {
         <BlurInText as="h2" text="Give your Claude all 11 components" />
         <p className="sc-install-lede">One command installs the KodeUI skill. Then you just ask Claude for what you want, and it adds the component to your app.</p>
 
-        <GlowCard as="div" className="sc-install-cmd" radius={18}>
-          <div className="sc-cmd">
-            <code><i>$</i>{INSTALL_COMMAND}</code>
-            <button type="button" className="sc-copy" onClick={() => copy(INSTALL_COMMAND)}>{copied === INSTALL_COMMAND ? 'Copied' : 'Copy'}</button>
-          </div>
-        </GlowCard>
+        <div className="sc-install-cmd"><GlowCopy text={INSTALL_COMMAND} size="lg" prompt /></div>
         <p className="sc-install-small">Run it in your terminal. It puts the skill in <code>~/.claude/skills/kodeui</code>, so Claude Code has it in every project.</p>
 
         <h3>Then ask Claude</h3>

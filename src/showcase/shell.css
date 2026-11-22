@@ -148,12 +148,62 @@ a { color: inherit; }
 .sc-code-row code { flex: 1; min-width: 0; font: 13px/1.4 ui-monospace, 'SF Mono', Menlo, monospace; color: #cfe3d6; overflow-wrap: anywhere; }
 .sc-code-label { flex: none; width: 82px; color: var(--ku-text-3); font-size: 12px; font-weight: 600; }
 .sc-note a { color: var(--ku-link); }
-.sc-chip-cmd {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; cursor: pointer;
-  padding: 7px 8px 7px 10px; border-radius: 10px; background: var(--ku-night); border: 1px solid var(--ku-outline-strong); text-align: left;
-}
-.sc-chip-cmd code { font: 12px ui-monospace, 'SF Mono', Menlo, monospace; color: var(--ku-text); white-space: nowrap; }
-.sc-chip-cmd span { font-size: 11px; font-weight: 600; color: var(--ku-fern); }
-.sc-chip-cmd:hover { border-color: rgba(94, 224, 138, .5); }
-.sc-chip-cmd:focus-visible { outline: 2px solid var(--ku-fern); outline-offset: 2px; }
 @media (max-width: 760px) { .sc-code-row { flex-wrap: wrap; } .sc-code-label { width: 100%; } }
+
+/* ---------------------------------------------------------------- GlowCopy: a command in a Glow Card that fills with light when copied */
+.ku-glow-card.sc-gcopy { --ku-glow-card-bg: var(--ku-night); --ku-glow-card-bg-hover: #0b1511; width: 100%; }
+.ku-glow-card.sc-gcopy > .ku-glow-card__body {
+  position: relative; isolation: isolate; overflow: hidden;
+  flex-direction: row; align-items: center; justify-content: space-between; gap: 10px;
+}
+.sc-gcopy code { position: relative; z-index: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ku-text); }
+.sc-gcopy code i { font-style: normal; color: var(--ku-text-3); margin-right: 10px; user-select: none; }
+.sc-gcopy-label { position: relative; z-index: 1; flex: none; display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--ku-fern); }
+.sc-gcopy-label svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.sc-gcopy--sm > .ku-glow-card__body { padding: 7px 9px 7px 11px; }
+.sc-gcopy--sm code { font: 12px/18px ui-monospace, 'SF Mono', Menlo, monospace; }
+.sc-gcopy--sm .sc-gcopy-label { font-size: 11px; }
+
+.sc-gcopy--lg > .ku-glow-card__body { padding: 16px 16px 16px 20px; gap: 14px; }
+.sc-gcopy--lg code { font: 500 17px/1.2 ui-monospace, 'SF Mono', Menlo, monospace; }
+.sc-gcopy--lg .sc-gcopy-label {
+  height: 32px; padding: 0 14px; border-radius: 9999px; font-size: 13px;
+  background: var(--ku-fern); color: #06100b; transition: background-color .15s;
+}
+.sc-gcopy--lg:hover .sc-gcopy-label { background: #7ff0a6; }
+
+/* the flare: brighter, wider bloom while the light runs */
+.ku-glow-card.sc-gcopy.is-burst::before { opacity: .95; filter: blur(20px); }
+
+/* the light: a soft fill sweeping left to right, with a bright front running ahead of it */
+.sc-gcopy-light { position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit; }
+.sc-gcopy-fill {
+  position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(90deg, rgba(77, 168, 255, .10), rgba(94, 224, 138, .22) 55%, rgba(60, 214, 196, .30));
+  clip-path: inset(0 100% 0 0);
+  animation: sc-gcopy-fill 1.4s forwards;
+}
+@keyframes sc-gcopy-fill {
+  0% { clip-path: inset(0 100% 0 0); opacity: 1; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  42% { clip-path: inset(0 0 0 0); opacity: 1; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+  100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+.sc-gcopy-front {
+  position: absolute; top: -30%; bottom: -30%; left: -72px; width: 72px;
+  background: linear-gradient(90deg, transparent, rgba(230, 243, 106, .10) 30%, rgba(236, 255, 214, .55) 72%, transparent);
+  filter: blur(8px); mix-blend-mode: screen; transform: skewX(-16deg);
+  animation: sc-gcopy-front .62s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+@keyframes sc-gcopy-front {
+  0% { left: -72px; opacity: 1; }
+  80% { opacity: .9; }
+  100% { left: calc(100% + 8px); opacity: 0; }
+}
+.sc-gcopy-label.is-done { animation: sc-gcopy-done .35s cubic-bezier(.22, 1, .36, 1); }
+@keyframes sc-gcopy-done { from { opacity: 0; filter: blur(4px); transform: translateY(3px) scale(.96); } to { opacity: 1; filter: none; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-gcopy-light, .sc-gcopy-label.is-done { display: contents; animation: none; }
+  .sc-gcopy-fill, .sc-gcopy-front { display: none; }
+}
