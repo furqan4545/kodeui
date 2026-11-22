@@ -1,0 +1,160 @@
+/*
+ * Showcase: every KodeUI component on one app page, laid out like the study page.
+ * A 220 px app sidebar (logo, nav, the Glow Card), then the main panel with the Bloom Wall
+ * behind a scrolling column: chip over the headline, the voice prompt box, idea pills and a
+ * gallery panel. Narrower than 760 px (the demo's own width), the sidebar hides like the study's.
+ */
+.ku-show {
+  position: absolute; inset: 0; overflow: hidden; border-radius: inherit;
+  container-type: inline-size; container-name: ku-show;
+  background: var(--ku-surface, #131e18);
+  color: var(--ku-text-2, #a2b6aa);
+  font: 400 14px/20px var(--ku-font, inherit);
+  -webkit-font-smoothing: antialiased;
+}
+.ku-show-layout { display: flex; height: 100%; }
+
+/* ---------------------------------------------------------------- app sidebar */
+.ku-show-nav {
+  width: 220px; flex-shrink: 0; padding: 0 8px; display: flex; flex-direction: column; min-height: 0;
+  background: var(--ku-surface, #131e18);
+  position: relative; z-index: 0; /* own stacking context, so the card glow sits on it */
+}
+.ku-show-lockup {
+  height: 64px; flex: none; display: flex; align-items: center; gap: 9px; padding: 0 12px;
+  font: 650 16px/1 var(--ku-font, sans-serif); letter-spacing: -.025em; color: var(--ku-text, #e8f1eb);
+  text-decoration: none;
+}
+.ku-show-list { flex: 1; min-height: 0; overflow: hidden; }
+.ku-show-label { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--ku-text-3, #6e8579); padding: 14px 12px 6px; }
+.ku-show-item {
+  display: flex; align-items: center; gap: 10px; height: 28px; padding: 0 12px; border-radius: 8px;
+  color: var(--ku-text-2, #a2b6aa); font-size: 13px; cursor: default;
+}
+.ku-show-item svg { width: 16px; height: 16px; opacity: .8; flex: none; }
+.ku-show-item.is-on { background: var(--ku-surface-highest, #213029); color: var(--ku-text, #e8f1eb); }
+.ku-show-promo { display: block; margin-bottom: 12px; padding: 0 8px; }
+.ku-show-bottom { display: flex; gap: 8px; padding: 0 8px 8px; }
+.ku-show-bottom span {
+  flex: 1; height: 32px; border-radius: 10px; border: 1px solid var(--ku-outline, #24342c);
+  display: grid; place-items: center; color: var(--ku-text-2, #a2b6aa);
+}
+.ku-show-bottom svg { width: 15px; height: 15px; opacity: .75; }
+.ku-show-account {
+  margin: 0 8px 12px; height: 36px; flex: none; border-radius: 10px; border: 1px solid var(--ku-outline, #24342c);
+  display: flex; align-items: center; gap: 8px; padding: 0 10px; font-size: 12px; color: var(--ku-text-2, #a2b6aa);
+}
+.ku-show-account i { width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(135deg, #4f7a5c, #1d2d24); }
+
+/* ---------------------------------------------------------------- main panel */
+.ku-show-panel {
+  flex: 1; min-width: 0; margin: 8px 8px 8px 0; border-radius: 16px;
+  background: var(--ku-panel, #0e1712); border: 1px solid var(--ku-outline, #24342c);
+  position: relative; overflow: hidden; isolation: isolate;
+}
+.ku-show-scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; z-index: 1; }
+.ku-show-wrap {
+  position: relative; min-height: 100%; display: flex; flex-direction: column; align-items: center;
+  padding: 0 24px 32px; color: var(--ku-text-2, #a2b6aa);
+}
+.ku-show-settings {
+  position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 12px; padding: 0; margin: 0;
+  display: grid; place-items: center; border: 1px solid transparent; cursor: pointer;
+  background-color: var(--ku-surface-highest, #213029); color: var(--ku-text, #e8f1eb);
+}
+.ku-show-settings svg { width: 18px; height: 18px; }
+.ku-show-main {
+  width: 100%; max-width: 874px; display: flex; flex-direction: column; align-items: center; gap: 24px;
+  padding-top: 212px; position: relative; z-index: 1;
+}
+
+/* the chip floats 24 px above the headline */
+.ku-show-title { display: flex; justify-content: center; width: 100%; }
+.ku-show-hero { position: relative; display: flex; justify-content: center; }
+.ku-show .ku-show-chip { position: absolute; bottom: calc(100% + 24px); left: 50%; transform: translateX(-50%); }
+.ku-show-h { margin: 0; text-align: center; color: var(--ku-text, #e8f1eb); font: 300 36px/1.2em var(--ku-font-display, serif); letter-spacing: -.01em; }
+
+.ku-show-form { width: 100%; max-width: 874px; }
+.ku-show-drop { color: var(--ku-lagoon, #4da8ff); }
+
+/* idea pills: a row that fades out at the right edge */
+.ku-show-pills {
+  display: flex; gap: 10px; width: 100%; overflow: hidden; position: relative;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 96px), transparent calc(100% - 44px));
+          mask-image: linear-gradient(90deg, #000 calc(100% - 96px), transparent calc(100% - 44px));
+}
+.ku-show-pill {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; margin: 0; border-radius: 9999px;
+  background-color: var(--ku-surface-high, #192620); border: 1px solid var(--ku-outline, #24342c);
+  color: var(--ku-text, #e8f1eb); font: 500 14px/20px var(--ku-font, inherit); cursor: pointer; white-space: nowrap;
+}
+.ku-show-pill i { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+
+/* gallery panel */
+.ku-show-gallery {
+  width: 100%; max-width: 874px; margin-top: 120px; position: relative; z-index: 1;
+  background-color: var(--ku-surface, #131e18); border: 1px solid var(--ku-outline, #24342c); border-radius: 24px;
+  padding: 20px 32px 32px;
+}
+.ku-show-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.ku-show-h3 { margin: 0; font: 300 24px/1.3 var(--ku-font-display, serif); color: var(--ku-text, #e8f1eb); }
+.ku-show-link {
+  height: 32px; padding: 0 14px; border-radius: 9999px; display: inline-flex; align-items: center; gap: 6px;
+  background-color: var(--ku-surface-highest, #213029); border: 1px solid transparent;
+  color: var(--ku-text, #e8f1eb); text-decoration: none; font-weight: 500; white-space: nowrap;
+}
+.ku-show-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 20px; }
+/* each card is a small night landscape in see-through gradients over the card colour,
+   so the wall still shows through it while the page is glass */
+.ku-show-card {
+  height: 120px; border-radius: 16px; border: 1px solid var(--ku-outline, #24342c);
+  background-color: var(--ku-surface-high, #192620);
+  background-repeat: no-repeat;
+}
+.ku-show-card.is-meadow {
+  background-image:
+    radial-gradient(130% 70% at 25% 125%, rgba(6, 12, 9, .78) 58%, transparent 59%),
+    radial-gradient(circle at 78% 30%, rgba(230, 243, 106, .9) 0 3px, rgba(230, 243, 106, .25) 4px, transparent 14px),
+    radial-gradient(circle at 60% 52%, rgba(230, 243, 106, .7) 0 2px, transparent 9px),
+    linear-gradient(165deg, rgba(94, 224, 138, .42), rgba(60, 214, 196, .16) 60%, transparent);
+}
+.ku-show-card.is-lagoon {
+  background-image:
+    radial-gradient(160% 60% at 70% 128%, rgba(6, 12, 9, .7) 58%, transparent 59%),
+    radial-gradient(circle at 26% 30%, rgba(232, 241, 235, .85) 0 9px, rgba(232, 241, 235, .14) 10px, transparent 26px),
+    linear-gradient(180deg, rgba(77, 168, 255, .42), rgba(157, 139, 247, .2) 70%, transparent);
+}
+.ku-show-card.is-ember {
+  background-image:
+    radial-gradient(120% 55% at 40% 125%, rgba(6, 12, 9, .78) 58%, transparent 59%),
+    radial-gradient(circle at 50% 78%, rgba(255, 193, 77, .85) 0 16px, rgba(255, 193, 77, .2) 17px, transparent 44px),
+    linear-gradient(180deg, rgba(255, 107, 107, .3), rgba(255, 193, 77, .36) 70%, rgba(255, 193, 77, .1));
+}
+.ku-show-card.is-bloom {
+  background-image:
+    radial-gradient(circle at 30% 64%, rgba(255, 143, 200, .7) 0 7px, transparent 8px),
+    radial-gradient(circle at 46% 44%, rgba(255, 143, 200, .55) 0 5px, transparent 6px),
+    radial-gradient(circle at 66% 70%, rgba(255, 143, 200, .6) 0 6px, transparent 7px),
+    radial-gradient(150% 60% at 50% 130%, rgba(6, 12, 9, .7) 58%, transparent 59%),
+    linear-gradient(200deg, rgba(157, 139, 247, .42), rgba(255, 143, 200, .2) 65%, transparent);
+}
+
+.ku-show-hint {
+  margin: 28px 0 0; color: var(--ku-text-3, #6e8579); font-size: 12px; line-height: 18px; text-align: center;
+}
+.ku-show-hint kbd {
+  display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px;
+  border: 1px solid var(--ku-outline-strong, #33463c); border-radius: 5px; font: 600 10px/1 var(--ku-font, inherit); color: var(--ku-text-2, #a2b6aa);
+}
+
+/* ---------------------------------------------------------------- narrow (the demo's own width) */
+@container ku-show (max-width: 760px) {
+  .ku-show-nav { display: none; }
+  .ku-show-panel { margin: 8px; }
+  .ku-show-main { padding-top: 150px; }
+  .ku-show-h { font-size: 28px; }
+  .ku-show .ku-aurora-input__actions { flex-wrap: wrap; row-gap: 8px; }
+  .ku-show .ku-aurora-input__action { white-space: nowrap; }
+  .ku-show-head { flex-wrap: wrap; }
+  .ku-show-gallery { padding: 20px 16px 24px; }
+}

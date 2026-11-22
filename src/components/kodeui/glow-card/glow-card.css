@@ -1,0 +1,134 @@
+/*
+ * KodeUI Glow Card
+ * A 1 px light runs round the card's border and a blurred copy of it glows behind.
+ * The angle and the four light colours are registered properties, so the angle can spin
+ * and the colours can fade from half strength to full on hover.
+ */
+@property --ku-glow-card-angle { syntax: '<angle>'; initial-value: 0deg; inherits: true; }
+@property --ku-glow-card-a { syntax: '<color>'; initial-value: rgba(77, 168, 255, .55); inherits: true; }
+@property --ku-glow-card-b { syntax: '<color>'; initial-value: rgba(94, 224, 138, .5); inherits: true; }
+@property --ku-glow-card-c { syntax: '<color>'; initial-value: rgba(255, 193, 77, .5); inherits: true; }
+@property --ku-glow-card-d { syntax: '<color>'; initial-value: rgba(255, 107, 107, .5); inherits: true; }
+
+.ku-glow-card {
+  /* the four lights: lagoon, fern, amber, coral (override with the `colors` prop) */
+  --ku-gc-1: var(--ku-glow-card-1, var(--ku-lagoon, #4da8ff));
+  --ku-gc-2: var(--ku-glow-card-2, var(--ku-fern, #5ee08a));
+  --ku-gc-3: var(--ku-glow-card-3, var(--ku-amber, #ffc14d));
+  --ku-gc-4: var(--ku-glow-card-4, var(--ku-coral, #ff6b6b));
+  --ku-gc-rest: var(--ku-glow-card-neutral, var(--ku-outline, #24342c));
+  --ku-gc-radius: var(--ku-glow-card-radius, 16px);
+
+  /* at rest every light shows at half strength */
+  --ku-glow-card-a: color-mix(in srgb, var(--ku-gc-1) 55%, transparent);
+  --ku-glow-card-b: color-mix(in srgb, var(--ku-gc-2) 50%, transparent);
+  --ku-glow-card-c: color-mix(in srgb, var(--ku-gc-3) 50%, transparent);
+  --ku-glow-card-d: color-mix(in srgb, var(--ku-gc-4) 50%, transparent);
+
+  position: relative;
+  isolation: isolate;
+  display: block;
+  box-sizing: border-box;
+  padding: 1px;
+  border-radius: var(--ku-gc-radius);
+  box-shadow: 0 3px 3px -1.5px rgba(4, 10, 7, .04), 0 8px 8px -4px rgba(4, 10, 7, .03), 0 20px 24px -4px rgba(4, 10, 7, .08);
+  transition:
+    --ku-glow-card-a .6s ease-in-out, --ku-glow-card-b .6s ease-in-out,
+    --ku-glow-card-c .6s ease-in-out, --ku-glow-card-d .6s ease-in-out;
+}
+
+/* ::before is the soft glow, ::after the crisp 1 px ring; the body covers all but its edge */
+.ku-glow-card::before,
+.ku-glow-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--ku-glow-card-angle, 0deg) at 50% 50%,
+    var(--ku-gc-rest) 0deg, var(--ku-gc-rest) 69deg,
+    var(--ku-glow-card-a) 115deg, var(--ku-glow-card-b) 193deg,
+    var(--ku-gc-rest) 270deg, var(--ku-glow-card-c) 291deg,
+    var(--ku-glow-card-d) 322deg, var(--ku-gc-rest) 1turn);
+}
+.ku-glow-card::before {
+  filter: blur(14px);
+  opacity: .4;
+  transition: filter .6s ease-in-out, opacity .6s ease-in-out;
+}
+
+/* lit: full-strength lights and a bigger, brighter glow */
+.ku-glow-card:hover,
+.ku-glow-card[data-hover] {
+  --ku-glow-card-a: var(--ku-gc-1);
+  --ku-glow-card-b: var(--ku-gc-2);
+  --ku-glow-card-c: var(--ku-gc-3);
+  --ku-glow-card-d: var(--ku-gc-4);
+}
+.ku-glow-card:hover::before,
+.ku-glow-card[data-hover]::before {
+  filter: blur(18px);
+  opacity: .7;
+}
+/* keyboard focus lights it too (its own rules, so browsers without :has keep the hover) */
+.ku-glow-card:has(> .ku-glow-card__body:focus-visible) {
+  --ku-glow-card-a: var(--ku-gc-1);
+  --ku-glow-card-b: var(--ku-gc-2);
+  --ku-glow-card-c: var(--ku-gc-3);
+  --ku-glow-card-d: var(--ku-gc-4);
+}
+.ku-glow-card:has(> .ku-glow-card__body:focus-visible)::before {
+  filter: blur(18px);
+  opacity: .7;
+}
+
+/* one turn per 40 s, one per 8 s while lit (the angle jumps when the speed changes) */
+@media (prefers-reduced-motion: no-preference) {
+  .ku-glow-card { animation: ku-glow-card-spin var(--ku-glow-card-spin, 40s) linear infinite; }
+  .ku-glow-card:hover,
+  .ku-glow-card[data-hover] { animation-duration: var(--ku-glow-card-hover-spin, 8s); }
+  .ku-glow-card:has(> .ku-glow-card__body:focus-visible) { animation-duration: var(--ku-glow-card-hover-spin, 8s); }
+}
+@keyframes ku-glow-card-spin { to { --ku-glow-card-angle: 360deg; } }
+
+.ku-glow-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 12px;
+  border: none;
+  border-radius: calc(var(--ku-gc-radius) - 1px);
+  background-color: var(--ku-glow-card-bg, var(--ku-surface, #131e18));
+  color: var(--ku-text, #e8f1eb);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s ease-in-out;
+}
+div.ku-glow-card__body { cursor: default; }
+.ku-glow-card__body:hover,
+.ku-glow-card[data-hover] > .ku-glow-card__body {
+  background-color: var(--ku-glow-card-bg-hover, var(--ku-surface-high, #192620));
+}
+.ku-glow-card__body:focus { outline: none; }
+.ku-glow-card__body:focus-visible { outline: 2px solid var(--ku-fern, #5ee08a); outline-offset: 3px; }
+
+.ku-glow-card__title {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--ku-text, #e8f1eb);
+}
+.ku-glow-card__text {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--ku-text-2, #a2b6aa);
+}

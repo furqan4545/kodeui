@@ -1,0 +1,40 @@
+/*
+ * KodeUI (kodeui.com) brand tokens: a forest at night.
+ * Dark moss surfaces, and the lights you find in nature after dark:
+ * fern, firefly, amber, sea glass, lagoon, coral, bloom and aurora.
+ * Every component reads these with a fallback, so it also works without this file.
+ */
+:root {
+  /* surfaces, darkest first */
+  --ku-night: #060c09;
+  --ku-bg: #0a120e;
+  --ku-panel: #0e1712;
+  --ku-surface: #131e18;
+  --ku-surface-high: #192620;
+  --ku-surface-highest: #213029;
+  --ku-outline: #24342c;
+  --ku-outline-strong: #33463c;
+
+  /* text */
+  --ku-text: #e8f1eb;
+  --ku-text-2: #a2b6aa;
+  --ku-text-3: #6e8579;
+  --ku-link: #7fe3b0;
+
+  /* nature lights */
+  --ku-fern: #5ee08a;
+  --ku-firefly: #e6f36a;
+  --ku-amber: #ffc14d;
+  --ku-seaglass: #3cd6c4;
+  --ku-lagoon: #4da8ff;
+  --ku-coral: #ff6b6b;
+  --ku-bloom: #ff8fc8;
+  --ku-aurora: #9d8bf7;
+
+  /* type */
+  --ku-font: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ku-font-display: 'Fraunces Variable', Fraunces, ui-serif, Georgia, serif;
+
+  /* motion */
+  --ku-ease-out: cubic-bezier(.22, 1, .36, 1);
+}

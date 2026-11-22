@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: hero-wall-nextjs
+expected_outcome: |
+  The landing hero gets the Bloom Wall growing out of the "New: Teams" pill on hover, with the hero text and buttons turning to glass, built from the copied KodeUI folders. app/page.tsx stays a server component that renders a small client component for the hero, and next build passes.
+context:
+  scaffold_script: place-files.sh

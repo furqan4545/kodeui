@@ -1,0 +1,126 @@
+/*
+ * KodeUI Glass Reveal
+ * data-glass="active": every Glass surface turns to frosted glass, one stagger slot after
+ * another (t1 .40 s, t2 .46 s, t3 .52 s, t4 .56 s), its text brightening a moment later.
+ * data-glass="fading" (2.65 s after active ends): the same, slowly back (t1 1.1 s ... t4 2.5 s).
+ * data-glass="off": the surfaces' own look, untouched.
+ * The starting look is the element's own background-color, border-color, box-shadow and color.
+ */
+.ku-glass-reveal { --ku-glass-ease: var(--ku-ease-out, cubic-bezier(.22, 1, .36, 1)); }
+
+.ku-glass-reveal[data-glass='active'] {
+  --ku-glass-t1: .4s; --ku-glass-t2: .46s; --ku-glass-t3: .52s; --ku-glass-t4: .56s;
+  --ku-glass-halo-delay: 0s; --ku-glass-halo-dur: .45s;
+  --ku-glass-ink-t1: .08s; --ku-glass-ink-t2: .1s; --ku-glass-ink-t3: .12s; --ku-glass-ink-t4: .14s;
+  --ku-glass-prompt-ink-delay: 0s; --ku-glass-prompt-ink-dur: .42s;
+
+  /* the page's ink brightens while the glass is up */
+  --ku-text: #f4f8f5;
+  --ku-text-2: rgba(222, 234, 227, .78);
+  --ku-link: #a6f5cf;
+  --ku-outline: rgba(255, 255, 255, .08);
+}
+.ku-glass-reveal[data-glass='fading'] {
+  --ku-glass-t1: 1.1s; --ku-glass-t2: 1.6s; --ku-glass-t3: 2.1s; --ku-glass-t4: 2.5s;
+  --ku-glass-halo-delay: .55s; --ku-glass-halo-dur: 1.8s;
+  --ku-glass-ink-t1: .5s; --ku-glass-ink-t2: .72s; --ku-glass-ink-t3: .95s; --ku-glass-ink-t4: 1.225s;
+  --ku-glass-prompt-ink-delay: .25s; --ku-glass-prompt-ink-dur: 1.35s;
+}
+
+/* which stagger slot a surface uses */
+.ku-glass--t1 { --ku-glass-t: var(--ku-glass-t1); --ku-glass-ink: var(--ku-glass-ink-t1); }
+.ku-glass--t2 { --ku-glass-t: var(--ku-glass-t2); --ku-glass-ink: var(--ku-glass-ink-t2); }
+.ku-glass--t3 { --ku-glass-t: var(--ku-glass-t3); --ku-glass-ink: var(--ku-glass-ink-t3); }
+.ku-glass--t4 { --ku-glass-t: var(--ku-glass-t4); --ku-glass-ink: var(--ku-glass-ink-t4); }
+
+/* ---------------------------------------------------------------- while active or fading */
+.ku-glass-reveal:is([data-glass='active'], [data-glass='fading']) :is(.ku-glass--chip, .ku-glass--button, .ku-glass--pill, .ku-glass--panel, .ku-glass--link) {
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .03) 45%, rgba(255, 255, 255, .01));
+  -webkit-backdrop-filter: blur(0) saturate(100%);
+  backdrop-filter: blur(0) saturate(100%);
+}
+.ku-glass-reveal:is([data-glass='active'], [data-glass='fading']) :is(.ku-glass--chip, .ku-glass--button, .ku-glass--pill) {
+  transition:
+    background-color var(--ku-glass-t) var(--ku-glass-ease), border-color var(--ku-glass-t) var(--ku-glass-ease),
+    box-shadow var(--ku-glass-t) var(--ku-glass-ease), color .22s var(--ku-glass-ease) var(--ku-glass-ink),
+    backdrop-filter var(--ku-glass-t) var(--ku-glass-ease), -webkit-backdrop-filter var(--ku-glass-t) var(--ku-glass-ease);
+}
+.ku-glass-reveal:is([data-glass='active'], [data-glass='fading']) .ku-glass--panel {
+  transition:
+    background-color var(--ku-glass-t) var(--ku-glass-ease), border-color var(--ku-glass-t) var(--ku-glass-ease),
+    box-shadow var(--ku-glass-t) var(--ku-glass-ease),
+    backdrop-filter var(--ku-glass-t) var(--ku-glass-ease), -webkit-backdrop-filter var(--ku-glass-t) var(--ku-glass-ease);
+}
+.ku-glass-reveal:is([data-glass='active'], [data-glass='fading']) .ku-glass--link {
+  transition:
+    background-color var(--ku-glass-t) var(--ku-glass-ease), border-color var(--ku-glass-t) var(--ku-glass-ease),
+    color .22s var(--ku-glass-ease) var(--ku-glass-ink),
+    backdrop-filter var(--ku-glass-t) var(--ku-glass-ease), -webkit-backdrop-filter var(--ku-glass-t) var(--ku-glass-ease);
+}
+.ku-glass-reveal:is([data-glass='active'], [data-glass='fading']) .ku-glass--tile {
+  transition: background-color var(--ku-glass-t) var(--ku-glass-ease), border-color var(--ku-glass-t) var(--ku-glass-ease);
+}
+.ku-glass-reveal:is([data-glass='active'], [data-glass='fading']) :is(.ku-glass--text, .ku-glass--heading) {
+  transition: color .22s var(--ku-glass-ease) var(--ku-glass-ink), text-shadow .22s var(--ku-glass-ease) var(--ku-glass-ink);
+}
+
+/* ---------------------------------------------------------------- the glass itself (active only) */
+.ku-glass-reveal[data-glass='active'] .ku-glass--chip {
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  backdrop-filter: blur(20px) saturate(145%);
+  background-color: rgba(25, 38, 32, .74);
+  border-color: rgba(255, 255, 255, .1);
+  color: #f6faf7;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), inset 1px 0 0 rgba(255, 255, 255, .05), inset 0 -1px 0 rgba(0, 0, 0, .26), 0 12px 32px -6px rgba(0, 0, 0, .56);
+}
+.ku-glass-reveal[data-glass='active'] .ku-glass--chip:hover { background-color: rgba(37, 52, 45, .82); }
+
+.ku-glass-reveal[data-glass='active'] .ku-glass--button {
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  background-color: rgba(33, 48, 41, .68);
+  border-color: rgba(255, 255, 255, .1);
+  color: #f4f8f5;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), inset 1px 0 0 rgba(255, 255, 255, .05), inset 0 -1px 0 rgba(0, 0, 0, .26), 0 12px 36px rgba(0, 0, 0, .44);
+}
+.ku-glass-reveal[data-glass='active'] .ku-glass--button:hover { background-color: rgba(47, 63, 56, .78); border-color: rgba(255, 255, 255, .18); }
+
+.ku-glass-reveal[data-glass='active'] .ku-glass--pill {
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  background-color: rgba(35, 50, 43, .84);
+  border-color: rgba(255, 255, 255, .09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 1px 0 0 rgba(255, 255, 255, .05), inset 0 18px 22px -16px rgba(255, 255, 255, .09), inset 0 -1px 0 rgba(0, 0, 0, .26), 0 10px 28px rgba(0, 0, 0, .42);
+}
+.ku-glass-reveal[data-glass='active'] .ku-glass--pill:hover { background-color: rgba(49, 65, 58, .9); border-color: rgba(255, 255, 255, .18); }
+
+.ku-glass-reveal[data-glass='active'] .ku-glass--panel {
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  background-color: rgba(21, 32, 26, .76);
+  border-color: rgba(255, 255, 255, .08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 1px 0 0 rgba(255, 255, 255, .04), inset 0 -1px 0 rgba(0, 0, 0, .26), 0 12px 36px rgba(0, 0, 0, .44);
+}
+
+.ku-glass-reveal[data-glass='active'] .ku-glass--link {
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  background-color: rgba(255, 255, 255, .09);
+  border-color: rgba(255, 255, 255, .1);
+  color: #f4f8f5;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 -1px 0 rgba(0, 0, 0, .24);
+}
+
+.ku-glass-reveal[data-glass='active'] .ku-glass--tile {
+  background-color: rgba(29, 42, 36, .44);
+  border-color: rgba(255, 255, 255, .06);
+}
+
+.ku-glass-reveal[data-glass='active'] .ku-glass--text {
+  color: #f4f8f5;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .88), 0 0 36px rgba(0, 0, 0, .74), 0 0 1px rgba(255, 255, 255, .22);
+}
+.ku-glass-reveal[data-glass='active'] .ku-glass--heading {
+  color: #f4f8f5;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .72);
+}

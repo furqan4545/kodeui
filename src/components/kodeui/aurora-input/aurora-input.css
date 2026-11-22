@@ -1,0 +1,218 @@
+/*
+ * KodeUI Aurora Input
+ * A prompt box with a 1 px aurora light on its border and a blurred copy of it behind.
+ * The light holds still, then slides a quarter turn, again and again: with the default
+ * 3 s step it holds 2.2 s and moves 0.8 s, a full turn every 12 s.
+ * Both layers run the same animation from the same moment, so they always agree.
+ */
+@property --ku-aurora-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+
+.ku-aurora-input {
+  --ku-ai-rest: var(--ku-aurora-input-neutral, var(--ku-surface, #131e18));
+  --ku-ai-stops: var(--ku-aurora-stops,
+    var(--ku-ai-rest) 0deg, var(--ku-ai-rest) 69deg,
+    color-mix(in srgb, var(--ku-seaglass, #3cd6c4) 55%, transparent) 115deg,
+    color-mix(in srgb, var(--ku-fern, #5ee08a) 50%, transparent) 193deg,
+    var(--ku-ai-rest) 270deg,
+    color-mix(in srgb, var(--ku-aurora, #9d8bf7) 50%, transparent) 291deg,
+    color-mix(in srgb, var(--ku-bloom, #ff8fc8) 50%, transparent) 322deg,
+    var(--ku-ai-rest) 1turn);
+
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1px;
+  border-radius: 24px;
+  color: var(--ku-text, #e8f1eb);
+  box-shadow: 0 3px 3px -1.5px rgba(4, 10, 7, .04), 0 8px 8px -4px rgba(4, 10, 7, .03), 0 20px 24px -4px rgba(4, 10, 7, .08);
+}
+
+.ku-aurora-input::before,
+.ku-aurora-input::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--ku-aurora-angle, 0deg) at 50% 50%, var(--ku-ai-stops));
+}
+/* the ring: the gradient cut down to its 1 px edge */
+.ku-aurora-input::before {
+  padding: 1px;
+  opacity: 1;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+/* the glow behind it */
+.ku-aurora-input::after {
+  z-index: -1;
+  filter: blur(14px);
+  opacity: .4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ku-aurora-input::before,
+  .ku-aurora-input::after {
+    animation: ku-aurora-step calc(var(--ku-aurora-step, 3s) * 4) linear infinite;
+  }
+}
+/* four quarter turns; each holds 2.2/3 of its step, then glides the rest */
+@keyframes ku-aurora-step {
+  0% { --ku-aurora-angle: 0deg; }
+  18.333% { --ku-aurora-angle: 0deg; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+  25% { --ku-aurora-angle: 90deg; }
+  43.333% { --ku-aurora-angle: 90deg; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+  50% { --ku-aurora-angle: 180deg; }
+  68.333% { --ku-aurora-angle: 180deg; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+  75% { --ku-aurora-angle: 270deg; }
+  93.333% { --ku-aurora-angle: 270deg; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+  100% { --ku-aurora-angle: 360deg; }
+}
+
+.ku-aurora-input__box {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 140px;
+  padding: 20px 16px;
+  border-radius: 24px;
+  background-color: var(--ku-aurora-input-bg, var(--ku-surface, #131e18));
+  -webkit-backdrop-filter: blur(0) saturate(100%) brightness(100%);
+  backdrop-filter: blur(0) saturate(100%) brightness(100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0), inset 0 1px 0 rgba(255, 255, 255, 0), inset 1px 0 0 rgba(255, 255, 255, 0),
+    inset 24px 52px 64px -32px rgba(255, 255, 255, 0), inset 0 -1px 0 transparent;
+}
+.ku-aurora-input__box > :not(.ku-aurora-input__overlay) { position: relative; z-index: 1; }
+
+/* behind the text, over the box background, clipped to the box */
+.ku-aurora-input__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.ku-aurora-input__field {
+  flex: 1;
+  box-sizing: border-box;
+  min-height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: transparent;
+  color: var(--ku-text, #e8f1eb);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  caret-color: currentColor;
+}
+.ku-aurora-input__field::placeholder { color: var(--ku-text-2, #a2b6aa); opacity: 1; }
+.ku-aurora-input__field:disabled { cursor: default; }
+
+.ku-aurora-input__actions { display: flex; align-items: center; gap: 8px; }
+.ku-aurora-input__grow { flex: 1; }
+
+/* buttons for the action rows */
+.ku-aurora-input__action {
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 9999px;
+  border: 1px solid var(--ku-outline, #24342c);
+  background-color: var(--ku-surface-highest, #213029);
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0), inset 0 -1px 0 transparent;
+}
+.ku-aurora-input__action--round { width: 36px; padding: 0; justify-content: center; background-color: transparent; }
+.ku-aurora-input__action svg { width: 16px; height: 16px; flex: none; }
+.ku-aurora-input__action:disabled { opacity: .5; cursor: default; }
+.ku-aurora-input__action:focus { outline: none; }
+.ku-aurora-input__action:focus-visible { outline: 2px solid var(--ku-fern, #5ee08a); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .ku-aurora-input__actions { flex-wrap: wrap; row-gap: 8px; }
+}
+
+/*
+ * Inside a Glass Reveal (or anything with data-glass): the box turns to frosted glass on
+ * the third stagger slot and the aurora fades away; leaving, the aurora comes back late and slow.
+ */
+[data-glass='active'] .ku-aurora-input,
+[data-glass='fading'] .ku-aurora-input {
+  transition:
+    box-shadow var(--ku-glass-t3, .52s) var(--ku-glass-ease, cubic-bezier(.22, 1, .36, 1)),
+    color var(--ku-glass-prompt-ink-dur, .42s) var(--ku-glass-ease, cubic-bezier(.22, 1, .36, 1)) var(--ku-glass-prompt-ink-delay, 0s);
+}
+[data-glass='active'] .ku-aurora-input::before,
+[data-glass='active'] .ku-aurora-input::after,
+[data-glass='fading'] .ku-aurora-input::before,
+[data-glass='fading'] .ku-aurora-input::after {
+  transition: opacity var(--ku-glass-halo-dur, .45s) var(--ku-glass-ease, cubic-bezier(.22, 1, .36, 1)) var(--ku-glass-halo-delay, 0s);
+}
+[data-glass='active'] .ku-aurora-input__box,
+[data-glass='fading'] .ku-aurora-input__box {
+  transition:
+    background-color var(--ku-glass-t3, .52s) var(--ku-glass-ease, cubic-bezier(.22, 1, .36, 1)),
+    box-shadow var(--ku-glass-t3, .52s) var(--ku-glass-ease, cubic-bezier(.22, 1, .36, 1)),
+    backdrop-filter var(--ku-glass-t3, .52s) var(--ku-glass-ease, cubic-bezier(.22, 1, .36, 1)),
+    -webkit-backdrop-filter var(--ku-glass-t3, .52s) var(--ku-glass-ease, cubic-bezier(.22, 1, .36, 1));
+}
+[data-glass='active'] .ku-aurora-input__field,
+[data-glass='fading'] .ku-aurora-input__field,
+[data-glass='active'] .ku-aurora-input__field::placeholder,
+[data-glass='fading'] .ku-aurora-input__field::placeholder {
+  transition: color var(--ku-glass-prompt-ink-dur, .42s) var(--ku-glass-ease, cubic-bezier(.22, 1, .36, 1)) var(--ku-glass-prompt-ink-delay, 0s);
+}
+[data-glass='active'] .ku-aurora-input__action,
+[data-glass='fading'] .ku-aurora-input__action {
+  transition:
+    background-color var(--ku-glass-t3, .52s) var(--ku-glass-ease, cubic-bezier(.22, 1, .36, 1)),
+    border-color var(--ku-glass-t3, .52s) var(--ku-glass-ease, cubic-bezier(.22, 1, .36, 1)),
+    box-shadow var(--ku-glass-t3, .52s) var(--ku-glass-ease, cubic-bezier(.22, 1, .36, 1)),
+    color var(--ku-glass-prompt-ink-dur, .42s) var(--ku-glass-ease, cubic-bezier(.22, 1, .36, 1)) var(--ku-glass-prompt-ink-delay, 0s);
+}
+
+[data-glass='active'] .ku-aurora-input {
+  color: #f4f8f5;
+  box-shadow: 0 3px 6px -1.5px rgba(0, 0, 0, .24), 0 8px 16px -4px rgba(0, 0, 0, .32), 0 24px 56px -12px rgba(0, 0, 0, .62);
+}
+[data-glass='active'] .ku-aurora-input::before,
+[data-glass='active'] .ku-aurora-input::after { opacity: 0; }
+[data-glass='active'] .ku-aurora-input__box {
+  -webkit-backdrop-filter: blur(28px) saturate(140%) brightness(118%);
+  backdrop-filter: blur(28px) saturate(140%) brightness(118%);
+  background-color: rgba(62, 82, 72, .58);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .11), inset 0 1px 0 rgba(255, 255, 255, .34), inset 1px 0 0 rgba(255, 255, 255, .06),
+    inset 24px 52px 64px -32px rgba(255, 255, 255, .18), inset 0 -1px 0 rgba(0, 0, 0, .28);
+}
+[data-glass='active'] .ku-aurora-input__field { caret-color: #9ff7e6; color: #fff; }
+[data-glass='active'] .ku-aurora-input__field::placeholder { color: rgba(234, 242, 237, .82); }
+[data-glass='active'] .ku-aurora-input__action {
+  background-color: rgba(255, 255, 255, .12);
+  border-color: rgba(255, 255, 255, .09);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 -1px 0 rgba(0, 0, 0, .24);
+}
+[data-glass='active'] .ku-aurora-input__action:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, .2);
+  border-color: rgba(255, 255, 255, .18);
+}

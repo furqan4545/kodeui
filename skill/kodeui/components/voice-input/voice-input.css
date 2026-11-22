@@ -1,0 +1,34 @@
+/* KodeUI Voice Input: the mic and cancel buttons, the glow layer and the note's place in the box. */
+
+/* the glow fills the box, over its background and under the text and buttons */
+.ku-voice-glow { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.ku-voice-glow-host { width: 100%; height: 100%; border-radius: 24px; }
+
+/* the voice note sits between the text and the buttons */
+.ku-voice-input .ku-aurora-input__field { order: 0; }
+.ku-voice-input .ku-voice-note { order: 1; }
+.ku-voice-input .ku-aurora-input__actions { order: 2; }
+
+/* the round mic and cancel buttons (also fine without the Aurora Input's button styles) */
+.ku-voice-btn {
+  flex: none; box-sizing: border-box; width: 36px; height: 36px; padding: 0; margin: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 9999px; border: 1px solid var(--ku-outline, #24342c);
+  background-color: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.ku-voice-btn svg { width: 16px; height: 16px; }
+.ku-voice-btn[hidden] { display: none; }
+.ku-voice-btn:disabled { opacity: .5; cursor: default; }
+.ku-voice-btn:focus-visible { outline: 2px solid var(--ku-fern, #5ee08a); outline-offset: 2px; }
+
+/* recording: the mic becomes a light stop button (also over the glass state) */
+.ku-voice-btn.ku-voice-mic.is-recording,
+[data-glass] .ku-voice-btn.ku-voice-mic.is-recording {
+  background-color: var(--ku-text, #e8f1eb); color: var(--ku-night, #060c09); border-color: transparent;
+}
+
+/* read out by screen readers, not shown */
+.ku-voice-status {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}

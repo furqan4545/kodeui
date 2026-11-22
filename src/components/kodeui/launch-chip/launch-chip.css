@@ -1,0 +1,345 @@
+/*
+ * Launch Chip.
+ * Timeline after the chip's delay (D), splash intro / grid intro:
+ *   0       chip fades in from a 10px blur (0.45 s; 1 s without a splash)
+ *   0.55    the orb wipes in left to right as a pill the size of the chip
+ *   0.5-0.8 eight icons start drifting, each on its own clock
+ *   0.8     the word fades in from a blur
+ *   3.75 / 3.65  word and icons fade out
+ *   3.75-4.35 / 4.27-5.2  the pill shrinks into the 26px badge
+ *   4.22 / 4.7   the label slides down into place
+ *   4.25 / 4.85  the badge text fades in
+ *   4.1 / 5.3    the 8 s roll to the secondary line and back starts
+ * Everything that moves lives in the no-preference block, so "reduce motion" shows the end state.
+ */
+.ku-launch-chip {
+  --ku-chip-delay: 1.3s;
+  --ku-chip-grow: 16px;
+  --ku-chip-cycle-at: .5s;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 12px 6px 6px;
+  white-space: nowrap;
+  cursor: pointer;
+  background-color: transparent;
+  border: 1px solid var(--ku-outline, #24342c);
+  border-radius: 9999px;
+  color: var(--ku-text, #e8f1eb);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 21px;
+  transition: background-color .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.ku-launch-chip.is-splash { --ku-chip-cycle-at: 4.1s; }
+.ku-launch-chip.is-splash.is-grid { --ku-chip-cycle-at: 5.3s; }
+.ku-launch-chip:hover,
+.ku-launch-chip:focus-visible { background-color: var(--ku-surface-high, #192620); outline: none; }
+.ku-launch-chip:focus-visible { box-shadow: 0 0 0 2px var(--ku-fern, #5ee08a); }
+.ku-launch-chip:active { background-color: var(--ku-surface-highest, #213029); }
+
+/* ------------------------------------------------------------ the badge */
+.ku-launch-chip__lead {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  overflow: hidden;
+}
+
+/* a glassy orb: three layered lights, slowly panning, with film grain on top */
+.ku-launch-chip__orb {
+  position: relative;
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #0f5e4a;
+  background-image:
+    radial-gradient(circle at 82% 82%, #f2ffe6 0, #a3ecc8 26%, transparent 58%),
+    radial-gradient(circle at 18% 18%, #02201a 0, #0c5040 38%, transparent 68%),
+    linear-gradient(136.64deg, #083a2f, #178a68 38%, #42cfb2 72%, #d9f6c6);
+  background-position: 50% 50%;
+  background-size: 176% 176%;
+}
+.ku-launch-chip.is-splash .ku-launch-chip__orb { background-size: 190% 190%; }
+.ku-launch-chip__orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cfilter id='g' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.8 .8 .8 0 -.7 .8 .8 .8 0 -.7 .8 .8 .8 0 -.7 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+  mix-blend-mode: overlay;
+  opacity: .36;
+}
+.ku-launch-chip__badge {
+  position: relative;
+  z-index: 2;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--ku-night, #060c09);
+}
+
+/* ------------------------------------------------------------ the splash layer */
+.ku-launch-chip__splash { display: none; }
+.ku-launch-chip__word {
+  position: relative;
+  z-index: 2;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: 1.68px;
+  padding-inline-start: 1.68px;
+  text-transform: uppercase;
+  color: #fbfff8;
+}
+.ku-launch-chip.is-grid .ku-launch-chip__word {
+  color: #f3fff8;
+  text-shadow: 0 0 10px rgba(60, 214, 196, .56), 0 1px 6px rgba(3, 14, 10, .72);
+}
+.ku-launch-chip__spark {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ku-spark-size, 13px);
+  height: var(--ku-spark-size, 13px);
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 0 3.5px var(--ku-spark-glow, rgba(230, 243, 106, .55)));
+}
+.ku-launch-chip__spark > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* while a Glass Reveal is on, the drifting icons stay hidden */
+:is([data-glass="active"], [data-glass="fading"]) .ku-launch-chip__spark { visibility: hidden; }
+
+/* ------------------------------------------------------------ the rolling label */
+/* a one-line window with soft edges over three lines: label / secondary / label again */
+.ku-launch-chip__window {
+  display: inline-flex;
+  align-items: flex-start;
+  height: 21px;
+  overflow: hidden;
+  padding-right: 0;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(transparent 0, #000 12%, #000 88%, transparent);
+}
+.ku-launch-chip__track {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 21px;
+  will-change: transform;
+}
+.ku-launch-chip__line {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 21px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+}
+.ku-launch-chip__line + .ku-launch-chip__line { position: absolute; left: 0; top: 100%; }
+.ku-launch-chip__line + .ku-launch-chip__line + .ku-launch-chip__line { top: 200%; }
+
+/* ------------------------------------------------------------ motion */
+@media (prefers-reduced-motion: no-preference) {
+  .ku-launch-chip {
+    animation: ku-chip-in 1s ease-out var(--ku-chip-delay, 1.3s) both;
+  }
+  .ku-launch-chip.is-splash { animation-duration: .45s; }
+
+  .ku-launch-chip__orb { animation: ku-chip-orb-drift 8s ease-in-out infinite alternate; }
+
+  /* splash: the badge lives on the chip itself while it is a pill */
+  .ku-launch-chip.is-splash .ku-launch-chip__lead { position: static; overflow: visible; }
+  .ku-launch-chip.is-splash .ku-launch-chip__orb {
+    position: absolute;
+    z-index: 1;
+    animation:
+      ku-chip-orb-unfold 3.8s linear calc(var(--ku-chip-delay, 1.3s) + .55s) both,
+      ku-chip-orb-drift 8s ease-in-out calc(var(--ku-chip-delay, 1.3s) + 4.35s) infinite alternate;
+  }
+  .ku-launch-chip.is-splash.is-grid .ku-launch-chip__orb {
+    animation:
+      ku-chip-orb-unfold-long 4.65s linear calc(var(--ku-chip-delay, 1.3s) + .55s) both,
+      ku-chip-orb-drift 8s ease-in-out calc(var(--ku-chip-delay, 1.3s) + 5.2s) infinite alternate;
+  }
+  .ku-launch-chip.is-splash .ku-launch-chip__badge {
+    animation: ku-chip-fade-in .3s ease-out calc(var(--ku-chip-delay, 1.3s) + 4.25s) both;
+  }
+  .ku-launch-chip.is-splash.is-grid .ku-launch-chip__badge {
+    animation: ku-chip-fade-in .45s cubic-bezier(.22, 1, .36, 1) calc(var(--ku-chip-delay, 1.3s) + 4.85s) both;
+  }
+
+  .ku-launch-chip.is-splash .ku-launch-chip__splash {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+    animation: ku-chip-fade-out .25s cubic-bezier(.23, 1, .32, 1) calc(var(--ku-chip-delay, 1.3s) + 3.75s) forwards;
+  }
+  .ku-launch-chip.is-splash.is-grid .ku-launch-chip__splash {
+    animation: ku-chip-fade-out .5s cubic-bezier(.2, 0, 0, 1) calc(var(--ku-chip-delay, 1.3s) + 3.65s) forwards;
+  }
+  .ku-launch-chip__word {
+    animation: ku-chip-word-in .45s cubic-bezier(.23, 1, .32, 1) calc(var(--ku-chip-delay, 1.3s) + .8s) both;
+  }
+  .ku-launch-chip__spark {
+    animation: ku-chip-spark-float var(--ku-spark-dur, 2.85s) ease calc(var(--ku-chip-delay, 1.3s) + var(--ku-spark-delay, .55s)) 1 both;
+  }
+  .ku-launch-chip__spark[data-motion="spin"] { animation-name: ku-chip-spark-spin; }
+  .ku-launch-chip__spark[data-motion="orbit"] { animation-name: ku-chip-spark-orbit; }
+  .ku-launch-chip__spark[data-motion="pulse"] { animation-name: ku-chip-spark-pulse; }
+
+  .ku-launch-chip.is-splash .ku-launch-chip__line:first-child {
+    animation: ku-chip-label-in .4s cubic-bezier(.22, 1, .36, 1) calc(var(--ku-chip-delay, 1.3s) + 4.22s) both;
+  }
+  .ku-launch-chip.is-splash.is-grid .ku-launch-chip__line:first-child {
+    animation-duration: .55s;
+    animation-delay: calc(var(--ku-chip-delay, 1.3s) + 4.7s);
+  }
+
+  .ku-launch-chip__window.is-rolling {
+    animation: ku-chip-widen 8s cubic-bezier(.65, 0, .35, 1) calc(var(--ku-chip-delay, 1.3s) + var(--ku-chip-cycle-at, .5s)) 1 both;
+  }
+  .ku-launch-chip__window.is-rolling.is-narrowing { animation-name: ku-chip-narrow; }
+  .ku-launch-chip__window.is-rolling .ku-launch-chip__track {
+    animation: ku-chip-roll 8s cubic-bezier(.65, 0, .35, 1) calc(var(--ku-chip-delay, 1.3s) + var(--ku-chip-cycle-at, .5s)) 1 both;
+  }
+  .ku-launch-chip__window.is-rolling.is-narrowing .ku-launch-chip__track { animation-name: ku-chip-roll-narrow; }
+}
+
+@keyframes ku-chip-in {
+  from { opacity: 0; filter: blur(10px); }
+  to { opacity: 1; filter: none; }
+}
+@keyframes ku-chip-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ku-chip-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes ku-chip-word-in {
+  from { opacity: 0; filter: blur(10px); }
+  to { opacity: 1; filter: blur(0); }
+}
+@keyframes ku-chip-orb-drift {
+  0% { background-position: 78% 68%; }
+  50% { background-position: 50% 55%; }
+  100% { background-position: 22% 68%; }
+}
+/* the pill: wiped in from the left, held behind the word, then pulled into the 26px badge */
+@keyframes ku-chip-orb-unfold {
+  0% {
+    animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+    background-position: 96% 64%;
+    clip-path: inset(0 100% 0 0 round 9999px);
+    top: 0; left: 0; width: 100%; height: 100%;
+  }
+  18.42%, 84.21% {
+    animation-timing-function: cubic-bezier(.65, 0, .35, 1);
+    background-position: 42% 50%;
+    clip-path: inset(0 round 9999px);
+    top: 0; left: 0; width: 100%; height: 100%;
+  }
+  51.32% { background-position: 35% 54%; }
+  100% {
+    background-position: 78% 68%;
+    clip-path: inset(0 round 9999px);
+    top: 6px; left: 6px; width: 26px; height: 26px;
+  }
+}
+@keyframes ku-chip-orb-unfold-long {
+  0% {
+    animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+    background-position: 96% 64%;
+    clip-path: inset(0 100% 0 0 round 9999px);
+    top: 0; left: 0; width: 100%; height: 100%;
+  }
+  15%, 80% {
+    animation-timing-function: cubic-bezier(.2, 0, 0, 1);
+    background-position: 42% 50%;
+    clip-path: inset(0 round 9999px);
+    top: 0; left: 0; width: 100%; height: 100%;
+  }
+  48% { background-position: 35% 54%; }
+  100% {
+    background-position: 78% 68%;
+    clip-path: inset(0 round 9999px);
+    top: 6px; left: 6px; width: 26px; height: 26px;
+  }
+}
+@keyframes ku-chip-spark-spin {
+  0% { opacity: 0; transform: translate3d(0, 3px, 0) scale(.86) rotate(0deg); }
+  18% { opacity: var(--ku-spark-peak, .94); }
+  52% { transform: translate3d(var(--ku-spark-dx, 4px), var(--ku-spark-dy, -3px), 0) scale(1.04) rotate(72deg); }
+  84% { opacity: calc(var(--ku-spark-peak, .94) * .88); }
+  100% { opacity: 0; transform: translate3d(calc(var(--ku-spark-dx, 4px) * -.5), calc(var(--ku-spark-dy, -3px) * 1.4), 0) scale(.92) rotate(148deg); }
+}
+@keyframes ku-chip-spark-orbit {
+  0% { opacity: 0; transform: translate3d(-4px, 3px, 0) scale(.88) rotate(-14deg); }
+  20% { opacity: var(--ku-spark-peak, .96); }
+  55% { transform: translate3d(var(--ku-spark-dx, 5px), var(--ku-spark-dy, -4px), 0) scale(1.06) rotate(10deg); }
+  85% { opacity: calc(var(--ku-spark-peak, .96) * .88); }
+  100% { opacity: 0; transform: translate3d(calc(var(--ku-spark-dx, 5px) * 1.3), calc(var(--ku-spark-dy, -4px) * .4), 0) scale(.94) rotate(22deg); }
+}
+@keyframes ku-chip-spark-pulse {
+  0% { opacity: 0; transform: translate3d(0, 2px, 0) scale(.86); }
+  22% { opacity: var(--ku-spark-peak, .94); transform: translate3d(calc(var(--ku-spark-dx, 3px) * .5), var(--ku-spark-dy, -2px), 0) scale(1.1); }
+  56% { opacity: calc(var(--ku-spark-peak, .94) * .72); transform: translate3d(var(--ku-spark-dx, 3px), calc(var(--ku-spark-dy, -2px) * -.5), 0) scale(.94); }
+  82% { opacity: var(--ku-spark-peak, .94); transform: translate3d(calc(var(--ku-spark-dx, 3px) * .4), var(--ku-spark-dy, -2px), 0) scale(1.08); }
+  100% { opacity: 0; transform: translate3d(0, -3px, 0) scale(.9); }
+}
+@keyframes ku-chip-spark-float {
+  0% { opacity: 0; transform: translate3d(0, 4px, 0) scale(.88) rotate(-8deg); }
+  20% { opacity: var(--ku-spark-peak, .94); }
+  52% { transform: translate3d(var(--ku-spark-dx, -4px), var(--ku-spark-dy, -4px), 0) scale(1.04) rotate(8deg); }
+  84% { opacity: calc(var(--ku-spark-peak, .94) * .86); }
+  100% { opacity: 0; transform: translate3d(calc(var(--ku-spark-dx, -4px) * 1.2), calc(var(--ku-spark-dy, -4px) * 1.3), 0) scale(.92) rotate(-4deg); }
+}
+@keyframes ku-chip-label-in {
+  from { opacity: 0; transform: translateY(-6px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+/* longer secondary line: widen, roll up, hold, roll up to the copy, narrow */
+@keyframes ku-chip-widen {
+  0%, 25% { padding-right: 0; }
+  31.25%, 93.75% { padding-right: var(--ku-chip-grow, 16px); }
+  100% { padding-right: 0; }
+}
+@keyframes ku-chip-roll {
+  0%, 31.25% { transform: translateY(0); }
+  43.75%, 81.25% { transform: translateY(-100%); }
+  93.75%, 100% { transform: translateY(-200%); }
+}
+/* shorter secondary line: roll up, narrow, hold, widen, roll up to the copy */
+@keyframes ku-chip-narrow {
+  0%, 37.5% { margin-right: 0; }
+  45%, 75% { margin-right: var(--ku-chip-grow, 0); }
+  82.5%, 100% { margin-right: 0; }
+}
+@keyframes ku-chip-roll-narrow {
+  0%, 25% { transform: translateY(0); }
+  37.5%, 82.5% { transform: translateY(-100%); }
+  95%, 100% { transform: translateY(-200%); }
+}

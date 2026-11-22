@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: voice-composer-vite
+expected_outcome: |
+  The chat's plain input is replaced by KodeUI's Voice Input. Typing and sending still works, a finished voice note is posted to /api/voice as form data under "audio" and shows up as a chat message with its length, the copied component code is untouched, and the build passes.
+context:
+  scaffold_script: place-files.sh

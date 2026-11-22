@@ -1,0 +1,16 @@
+node_modules
+dist
+.DS_Store
+*.log
+shots/
+skill/kodeui-workspace/
+*.skill
+dist-skill/
+
+# generated: the skill copy inside the npm package (built by npm run skill / prepublishOnly)
+cli/skill/
+# the skill file served by the site for Claude.ai
+!public/kodeui.skill
+# internal notes and tools that point at private study files
+docs/
+scripts/parity.ts

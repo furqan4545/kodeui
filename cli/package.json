@@ -1,0 +1,32 @@
+{
+  "name": "kodeui",
+  "version": "0.1.0",
+  "description": "KodeUI: design components Claude can install. One command gives Claude Code all 11 components.",
+  "type": "module",
+  "bin": {
+    "kodeui": "bin/kodeui.mjs"
+  },
+  "files": [
+    "bin",
+    "skill",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://kodeui.com",
+  "keywords": [
+    "claude",
+    "claude-code",
+    "skill",
+    "react",
+    "components",
+    "ui",
+    "animation",
+    "glow",
+    "nextjs"
+  ],
+  "scripts": {
+    "prepublishOnly": "node ../scripts/build-skill.mjs"
+  }
+}

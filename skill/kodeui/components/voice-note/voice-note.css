@@ -1,0 +1,45 @@
+/* KodeUI Voice Note: a playable pill that pops in when a recording is ready. */
+.ku-voice-note {
+  display: flex; align-items: center; gap: 10px; align-self: flex-start; max-width: 100%;
+  box-sizing: border-box; height: 40px; padding: 0 6px 0 4px; border-radius: 9999px;
+  background: rgba(232, 241, 235, .06); border: 1px solid rgba(232, 241, 235, .08);
+  color: var(--ku-text, #e8f1eb); font-size: 14px; line-height: 20px; white-space: nowrap;
+  animation: ku-voice-note-in .45s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes ku-voice-note-in {
+  from { opacity: 0; transform: translateY(6px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+.ku-voice-note-play {
+  flex: none; width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 0;
+  display: grid; place-items: center; cursor: pointer;
+  background: var(--ku-text, #e8f1eb); color: var(--ku-night, #060c09);
+}
+.ku-voice-note-play svg { width: 15px; height: 15px; }
+
+/* twelve bars of three heights; they breathe while the note plays */
+.ku-voice-note-bars { display: inline-flex; align-items: center; gap: 2px; height: 18px; flex: none; }
+.ku-voice-note-bars i { display: block; width: 2px; height: 30%; border-radius: 2px; background: currentColor; opacity: .55; }
+.ku-voice-note-bars i:nth-child(3n+1) { height: 70%; }
+.ku-voice-note-bars i:nth-child(4n+2) { height: 100%; }
+.ku-voice-note-bars i:nth-child(5n+3) { height: 45%; }
+.ku-voice-note.is-playing .ku-voice-note-bars i { animation: ku-voice-note-bar .9s ease-in-out infinite alternate; }
+.ku-voice-note.is-playing .ku-voice-note-bars i:nth-child(odd) { animation-delay: -.45s; }
+@keyframes ku-voice-note-bar { from { transform: scaleY(.45); } to { transform: scaleY(1); } }
+
+/* on a narrow screen the label gives way first, so the pill stays inside its box */
+.ku-voice-note-label { font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ku-voice-note-time { flex: none; color: var(--ku-text-2, #a2b6aa); font-variant-numeric: tabular-nums; }
+.ku-voice-note-save { flex: none; color: var(--ku-link, #7fe3b0); text-decoration: none; font-weight: 500; padding: 0 4px; }
+.ku-voice-note-save:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ku-voice-note-remove {
+  flex: none; width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; background: transparent; color: var(--ku-text-2, #a2b6aa);
+}
+.ku-voice-note-remove svg { width: 14px; height: 14px; }
+.ku-voice-note-remove:hover { background: rgba(232, 241, 235, .08); color: var(--ku-text, #e8f1eb); }
+
+.ku-voice-note-play:focus-visible, .ku-voice-note-remove:focus-visible, .ku-voice-note-save:focus-visible {
+  outline: 2px solid var(--ku-fern, #5ee08a); outline-offset: 2px;
+}

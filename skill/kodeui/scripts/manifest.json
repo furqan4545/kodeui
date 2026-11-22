@@ -1,0 +1,92 @@
+{
+  "components": {
+    "bloom-wall": {
+      "name": "Bloom Wall",
+      "exports": ["BloomWall", "NATURE_PALETTES"],
+      "requires": [],
+      "npm": [],
+      "summary": "A wall of glowing tiles grows out of a button on hover, breathes while you stay, and folds back when you leave. Canvas, fills its positioned parent.",
+      "aliases": ["wall", "bloom", "tile wall", "hover wall", "neon wall"]
+    },
+    "ring-reveal": {
+      "name": "Ring Reveal",
+      "exports": ["RingReveal"],
+      "requires": [],
+      "npm": [],
+      "summary": "A soft ring grows out of an element and darkens the page behind it, then folds back in. The Bloom Wall's reveal without the tiles.",
+      "aliases": ["ring", "reveal", "spotlight reveal"]
+    },
+    "glass-reveal": {
+      "name": "Glass Reveal",
+      "exports": ["GlassReveal", "Glass"],
+      "requires": [],
+      "npm": [],
+      "summary": "Panels, pills and buttons turn to frosted glass one after another (4 stagger steps) while something glows behind them.",
+      "aliases": ["glass", "frosted glass", "glassmorphism"]
+    },
+    "glow-card": {
+      "name": "Glow Card",
+      "exports": ["GlowCard", "GlowCardTitle", "GlowCardText"],
+      "requires": [],
+      "npm": [],
+      "summary": "A card with a slow spinning four-colour light around its border and a soft glow behind it; spins faster on hover.",
+      "aliases": ["card", "glowing card", "promo card", "border glow", "upgrade card"]
+    },
+    "aurora-input": {
+      "name": "Aurora Input",
+      "exports": ["AuroraInput", "AuroraInputAction"],
+      "requires": [],
+      "npm": [],
+      "summary": "A prompt box with an aurora light on its border that moves to a new spot every 3 seconds, plus an action row.",
+      "aliases": ["input", "prompt box", "chat input", "composer", "glowing input"]
+    },
+    "launch-chip": {
+      "name": "Launch Chip",
+      "exports": ["LaunchChip"],
+      "requires": [],
+      "npm": [],
+      "summary": "An announcement pill: a light wipes across it, tiny icons drift and fade, it settles into a badge, and its label rolls to a second line.",
+      "aliases": ["chip", "announcement", "badge", "new feature pill", "launch pill"]
+    },
+    "rolling-text": {
+      "name": "Rolling Text",
+      "exports": ["RollingText"],
+      "requires": [],
+      "npm": [],
+      "summary": "Text rolls up to the next line and back inside a masked window, and its container's width follows.",
+      "aliases": ["rolling", "text rotator", "rotating text", "ticker"]
+    },
+    "blur-in-text": {
+      "name": "Blur-in Text",
+      "exports": ["BlurInText"],
+      "requires": [],
+      "npm": [],
+      "summary": "Words arrive one by one out of a blur. For headlines.",
+      "aliases": ["blur", "blur in", "headline reveal", "text reveal"]
+    },
+    "voice-input": {
+      "name": "Voice Input",
+      "exports": ["VoiceInput", "useVoiceRecorder"],
+      "requires": ["aurora-input", "voice-note", "use-live-transcript"],
+      "npm": ["voice-glow@^0.5.0"],
+      "summary": "The Aurora Input with a mic: a voice-reactive glow rises while recording, sweeps while it finishes, then leaves a playable voice note. Optional live transcript.",
+      "aliases": ["voice", "mic", "voice recorder", "voice composer", "dictation input"]
+    },
+    "voice-note": {
+      "name": "Voice Note",
+      "exports": ["VoiceNote"],
+      "requires": [],
+      "npm": [],
+      "summary": "A playable voice-note pill with moving bars, its length, Save and remove.",
+      "aliases": ["note", "audio note", "audio pill"]
+    },
+    "use-live-transcript": {
+      "name": "useLiveTranscript",
+      "exports": ["useLiveTranscript"],
+      "requires": [],
+      "npm": [],
+      "summary": "A hook that turns speech into text while you talk (browser speech recognition).",
+      "aliases": ["transcript", "live-transcript", "speech to text", "dictation", "uselivetranscript"]
+    }
+  }
+}
