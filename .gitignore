@@ -14,3 +14,4 @@ cli/skill/
 # internal notes and tools that point at private study files
 docs/
 scripts/parity.ts
+.vercel
