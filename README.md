@@ -32,6 +32,19 @@ above the title, and press `H` to keep the hover on.
 
 Other scripts: `npm run typecheck` and `npm run build` (type check + production build into `dist/`).
 
+## The blog
+
+`kodeui.com/blog` is plain HTML, built by `scripts/build-blog.mjs` at the end of `npm run build` (`npm run blog` builds
+only the blog, into an existing `dist/`). To add a post, make a folder `blog/posts/<slug>/` with:
+
+- `index.md`: the text, with `title`, `description` and `date` at the top. Copy the one in `blog/posts/table-row-actions/`.
+- `hero.jpg`: the card picture, 1200 x 630.
+- the post's other pictures, as `.webp` or `.png`.
+
+The blog page, the sitemap and the share card update themselves. A live demo is two files in `blog/demos/`
+(`name.html` and `name.js`), placed in the text with `<!-- demo:name -->` ... `<!-- /demo -->`. See it with
+`npm run build && npm run preview`.
+
 ## The 11 components
 
 | Component | Folder | What it does |

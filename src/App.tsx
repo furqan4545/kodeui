@@ -160,6 +160,7 @@ export default function App() {
                     {e.name}
                   </a>
                 ))}
+                {g === 'Start' && <a href="/blog" className="sc-link">Blog</a>}
               </div>
             ))}
           </nav>
