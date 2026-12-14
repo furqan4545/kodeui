@@ -120,9 +120,9 @@ export function useLiveTranscript(opts: LiveTranscriptOptions = {}): LiveTranscr
       let finals = '';
       let pending = '';
       for (let i = ev.resultIndex; i < ev.results.length; i++) {
-        const r = ev.results[i];
-        if (r.isFinal) finals += r[0].transcript;
-        else pending += r[0].transcript;
+        const r = ev.results[i]!;
+        if (r.isFinal) finals += r[0]!.transcript;
+        else pending += r[0]!.transcript;
       }
       if (finals) { s.heard += finals; setText(s.heard); }
       setInterim(pending);

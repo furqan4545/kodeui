@@ -21,8 +21,8 @@ for (let i = 0; i <= 32; i++) {
   SHADE.push(`rgba(6,12,9,${(i / 32).toFixed(4)})`);
   LIGHT.push(`rgba(255,255,255,${(i / 32).toFixed(4)})`);
 }
-const shade = (a: number) => SHADE[Math.round(clamp01(a) * 32)];
-const light = (a: number) => LIGHT[Math.round(clamp01(a) * 32)];
+const shade = (a: number) => SHADE[Math.round(clamp01(a) * 32)]!;
+const light = (a: number) => LIGHT[Math.round(clamp01(a) * 32)]!;
 
 /* ------------------------------------------------------------------ sun */
 
@@ -193,7 +193,7 @@ const rain: IconDraw = (ctx, r, time, k, t) => {
 
 // ground x, ground z, lean direction, lean, half-width, body length, tip length (in r)
 // a tall one in the middle, three leaning out a third of a turn apart, so it is wide from every side
-const PRISMS: readonly (readonly number[])[] = [
+const PRISMS: readonly (readonly [number, number, number, number, number, number, number])[] = [
   [0.0, 0.0, 0.4, 0.05, 0.2, 0.86, 0.36],
   [0.12, 0.0, 0.0, 0.66, 0.15, 0.62, 0.26],
   [-0.071, 0.097, 2.2, 0.72, 0.13, 0.52, 0.22],
@@ -203,10 +203,10 @@ const CRYS = new Float64Array(PRISMS.length * 13 * 3);
 
 /** One crystal edge (corner indices a, b) if its depth falls in this band. */
 function crystalEdge(ctx: Ctx, a: number, b: number, band: number) {
-  const z = (CRYS[a * 3 + 2] + CRYS[b * 3 + 2]) * 0.5;
+  const z = (CRYS[a * 3 + 2]! + CRYS[b * 3 + 2]!) * 0.5;
   if (bucket(0.5 + z * 1.3) !== band) return;
-  ctx.moveTo(CRYS[a * 3], CRYS[a * 3 + 1]);
-  ctx.lineTo(CRYS[b * 3], CRYS[b * 3 + 1]);
+  ctx.moveTo(CRYS[a * 3]!, CRYS[a * 3 + 1]!);
+  ctx.lineTo(CRYS[b * 3]!, CRYS[b * 3 + 1]!);
 }
 
 const crystal: IconDraw = (ctx, r, time, k, t) => {
@@ -221,7 +221,7 @@ const crystal: IconDraw = (ctx, r, time, k, t) => {
 
   // every corner of every prism: 6 at the foot, 6 at the shoulder, then the tip
   for (let p = 0; p < count; p++) {
-    const P = PRISMS[p];
+    const P = PRISMS[p]!;
     const bx = P[0], bz = P[1], cd = Math.cos(P[2]), sd = Math.sin(P[2]);
     const cl = Math.cos(P[3]), sl = Math.sin(P[3]), w = P[4], body = P[5], tip = P[6];
     for (let v = 0; v < 13; v++) {
@@ -272,16 +272,16 @@ const crystal: IconDraw = (ctx, r, time, k, t) => {
     for (let p = 0; p < count; p++) {
       const o = p * 13;
       let zc = 0;
-      for (let v = 0; v < 12; v++) zc += CRYS[(o + v) * 3 + 2];
+      for (let v = 0; v < 12; v++) zc += CRYS[(o + v) * 3 + 2]!;
       zc /= 12;
       for (let j = 0; j < 6; j++) {
         const a = o + j, b2 = o + (j + 1) % 6, c = o + 6 + j, d = o + 6 + (j + 1) % 6;
-        const zf = (CRYS[a * 3 + 2] + CRYS[b2 * 3 + 2] + CRYS[c * 3 + 2] + CRYS[d * 3 + 2]) * 0.25;
-        if (zf - zc < PRISMS[p][4] * 0.6) continue;
+        const zf = (CRYS[a * 3 + 2]! + CRYS[b2 * 3 + 2]! + CRYS[c * 3 + 2]! + CRYS[d * 3 + 2]!) * 0.25;
+        if (zf - zc < PRISMS[p]![4] * 0.6) continue;
         for (let m = 0; m < 2; m++) {
           const u = 0.5 + m * 0.22 + 0.04 * p;
-          const x0 = CRYS[a * 3] + (CRYS[c * 3] - CRYS[a * 3]) * u, y0 = CRYS[a * 3 + 1] + (CRYS[c * 3 + 1] - CRYS[a * 3 + 1]) * u;
-          const x1 = CRYS[b2 * 3] + (CRYS[d * 3] - CRYS[b2 * 3]) * u, y1 = CRYS[b2 * 3 + 1] + (CRYS[d * 3 + 1] - CRYS[b2 * 3 + 1]) * u;
+          const x0 = CRYS[a * 3]! + (CRYS[c * 3]! - CRYS[a * 3]!) * u, y0 = CRYS[a * 3 + 1]! + (CRYS[c * 3 + 1]! - CRYS[a * 3 + 1]!) * u;
+          const x1 = CRYS[b2 * 3]! + (CRYS[d * 3]! - CRYS[b2 * 3]!) * u, y1 = CRYS[b2 * 3 + 1]! + (CRYS[d * 3 + 1]! - CRYS[b2 * 3 + 1]!) * u;
           ctx.moveTo(x0 + (x1 - x0) * 0.18, y0 + (y1 - y0) * 0.18);
           ctx.lineTo(x0 + (x1 - x0) * 0.82, y0 + (y1 - y0) * 0.82);
         }
@@ -291,7 +291,7 @@ const crystal: IconDraw = (ctx, r, time, k, t) => {
   }
 
   // a glint on the tallest tip
-  const gx = CRYS[12 * 3], gy = CRYS[12 * 3 + 1];
+  const gx = CRYS[12 * 3]!, gy = CRYS[12 * 3 + 1]!;
   const g = r * (0.06 + 0.07 * k);
   ctx.strokeStyle = grad(t, 0, 0.9);
   ctx.beginPath();
@@ -307,13 +307,13 @@ const crystal: IconDraw = (ctx, r, time, k, t) => {
 
 // longitude, latitude, size (in R). Seas are built from overlapping blobs so their edges are uneven.
 // The first five are the big ones kept on tiny tiles.
-const MARIA: readonly (readonly number[])[] = [
+const MARIA: readonly (readonly [number, number, number])[] = [
   [-0.6, 0.12, 0.25], [-0.28, 0.5, 0.2], [0.34, 0.14, 0.17], [0.18, 0.44, 0.13], [-0.18, -0.36, 0.13],
   [-0.48, -0.14, 0.18], [-0.74, 0.38, 0.14], [0.2, 0.0, 0.1], [0.58, -0.12, 0.11], [0.38, -0.27, 0.08],
   [0.78, 0.3, 0.085], [-0.1, 0.62, 0.1], [-0.4, 0.3, 0.12],
 ];
 // the first one is the bright young crater at the bottom with rays
-const CRATERS: readonly (readonly number[])[] = [
+const CRATERS: readonly (readonly [number, number, number])[] = [
   [-0.2, -0.74, 0.06], [-0.36, 0.17, 0.055], [0.5, -0.5, 0.07], [0.1, -0.6, 0.05],
   [-0.8, -0.42, 0.06], [0.68, 0.6, 0.05], [0.02, 0.82, 0.045], [-0.62, 0.14, 0.035],
 ];
@@ -375,7 +375,7 @@ const moon: IconDraw = (ctx, r, time, k, t) => {
     ctx.fillStyle = shade(pass === 0 ? 0.07 : 0.12);
     ctx.beginPath();
     for (let i = 0; i < seas; i++) {
-      const m = MARIA[i];
+      const m = MARIA[i]!;
       moonPatch(ctx, R, m[0], m[1], m[2], lon0, lat0, pass === 0 ? 1.22 : 0.86, false);
     }
     ctx.fill();
@@ -384,7 +384,7 @@ const moon: IconDraw = (ctx, r, time, k, t) => {
     const n = r < 42 ? 5 : CRATERS.length;
     if (r >= 42) {
       // rays thrown out by the young crater
-      const c = CRATERS[0], la = c[1] + lat0, lo = c[0] + lon0, cla = Math.cos(la);
+      const c = CRATERS[0]!, la = c[1] + lat0, lo = c[0] + lon0, cla = Math.cos(la);
       if (cla * Math.cos(lo) > 0.04) {
         const cx = cla * Math.sin(lo) * R, cy = -Math.sin(la) * R;
         ctx.strokeStyle = light(0.13 + 0.06 * k);
@@ -401,7 +401,7 @@ const moon: IconDraw = (ctx, r, time, k, t) => {
     ctx.fillStyle = shade(0.2);
     ctx.beginPath();
     for (let i = 0; i < n; i++) {
-      const c = CRATERS[i];
+      const c = CRATERS[i]!;
       moonPatch(ctx, R, c[0], c[1], c[2], lon0, lat0, 1, false);
     }
     ctx.fill();
@@ -410,7 +410,7 @@ const moon: IconDraw = (ctx, r, time, k, t) => {
       ctx.lineWidth = lw * 0.9;
       ctx.beginPath();
       for (let i = 0; i < n; i++) {
-        const c = CRATERS[i];
+        const c = CRATERS[i]!;
         moonPatch(ctx, R, c[0], c[1], c[2], lon0, lat0, 1, true);
       }
       ctx.stroke();
@@ -519,7 +519,7 @@ const pinecone: IconDraw = (ctx, r, time, k, t) => {
 /* -------------------------------------------------------------- ripples */
 
 // where the drops fall (in R) and how their rings run
-const SOURCES: readonly (readonly number[])[] = [
+const SOURCES: readonly (readonly [number, number, number, number])[] = [
   [-0.34, -0.24, 0.0, 0.3],
   [0.32, 0.26, 0.43, 0.26],
 ];
@@ -542,7 +542,7 @@ const ripples: IconDraw = (ctx, r, time, k, t) => {
     ctx.lineWidth = lw * (0.7 + 0.9 * f);
     ctx.beginPath();
     for (let si = 0; si < 2; si++) {
-      const S = SOURCES[si], sx = S[0] * R, sy = S[1] * R;
+      const S = SOURCES[si]!, sx = S[0] * R, sy = S[1] * R;
       const out = R + Math.sqrt(sx * sx + sy * sy);
       const clock = time * S[3] + S[2];
       for (let j = 0; j < rings; j++) {
@@ -562,7 +562,7 @@ const ripples: IconDraw = (ctx, r, time, k, t) => {
 
   // where two rings cross, the water lifts: a bright bead
   if (r >= 18) {
-    const A = SOURCES[0], B = SOURCES[1];
+    const A = SOURCES[0]!, B = SOURCES[1]!;
     const ax = A[0] * R, ay = A[1] * R, bx = B[0] * R, by = B[1] * R;
     const dx = bx - ax, dy = by - ay, d = Math.sqrt(dx * dx + dy * dy), ux = dx / d, uy = dy / d;
     const ca = time * A[3] + A[2], cb = time * B[3] + B[2];
@@ -595,7 +595,7 @@ const ripples: IconDraw = (ctx, r, time, k, t) => {
   ctx.fillStyle = grad(t, 0, 0.92);
   ctx.beginPath();
   for (let si = 0; si < 2; si++) {
-    const S = SOURCES[si], sx = S[0] * R, sy = S[1] * R;
+    const S = SOURCES[si]!, sx = S[0] * R, sy = S[1] * R;
     const q = frac((time * S[3] + S[2]) * rings);
     const flare = q < 0.25 ? 1 - q / 0.25 : 0;
     const dot = clamp(r * 0.035, 0.8, 2.6) * (1 + 1.2 * flare);
@@ -616,7 +616,7 @@ const ripples: IconDraw = (ctx, r, time, k, t) => {
 /* ------------------------------------------------------------- mushroom */
 
 // spots on the cap: across (-1..1 of the cap), up (0..1 of its height), size (in r)
-const SPOTS: readonly (readonly number[])[] = [
+const SPOTS: readonly (readonly [number, number, number])[] = [
   [-0.42, 0.58, 0.12], [0.08, 0.8, 0.14], [0.5, 0.5, 0.1], [-0.08, 0.36, 0.08],
   [0.3, 0.22, 0.07], [-0.7, 0.24, 0.07], [0.74, 0.16, 0.055],
 ];
@@ -699,7 +699,7 @@ const mushroom: IconDraw = (ctx, r, time, k, t) => {
   ctx.fillStyle = light(0.5 + 0.15 * k);
   ctx.beginPath();
   for (let i = 0; i < nSpots; i++) {
-    const S = SPOTS[i];
+    const S = SPOTS[i]!;
     const x = S[0] * a * Math.sqrt(1 - S[1] * S[1] * 0.6), y = y0 - S[1] * capH;
     const ry = S[2] * r * (1 - S[1] * 0.35), rx = S[2] * r * Math.sqrt(1 - S[0] * S[0] * 0.7);
     ctx.moveTo(x + rx, y); ctx.ellipse(x, y, rx, ry, 0, 0, TAU);

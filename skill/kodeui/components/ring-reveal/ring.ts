@@ -41,14 +41,14 @@ function readSnapshot(table: ArrayLike<number>, d: number): number {
   const x = clamp(d, 0, 1) * 32;
   const i = Math.floor(x);
   const f = x - i;
-  return table[i] * (1 - f) + table[Math.min(32, i + 1)] * f;
+  return table[i]! * (1 - f) + table[Math.min(32, i + 1)]! * f;
 }
 
 /** Three close stops for the dark diagonal: the colour, a touch lighter in the middle, almost the colour at the end. */
 function backdropStops(color: string): [string, string, string] {
   const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(color.trim());
   if (!m) return [color, color, color];
-  let hex = m[1];
+  let hex = m[1]!;
   if (hex.length === 3) hex = hex.split('').map((c) => c + c).join('');
   const n = parseInt(hex, 16);
   const rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255];

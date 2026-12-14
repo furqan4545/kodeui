@@ -141,7 +141,7 @@ export const LaunchChip = forwardRef<HTMLButtonElement, LaunchChipProps>(functio
       {splash && (
         <span className="ku-launch-chip__splash" aria-hidden="true">
           {SLOTS.slice(0, Math.min(SLOTS.length, art.length)).map((slot, i) => (
-            <span key={i} className="ku-launch-chip__spark" data-motion={slot.motion} style={sparkStyle(slot, NATURE_GLOWS[i])}>
+            <span key={i} className="ku-launch-chip__spark" data-motion={slot.motion} style={sparkStyle(slot, NATURE_GLOWS[i]!)}>
               {art[i]}
             </span>
           ))}

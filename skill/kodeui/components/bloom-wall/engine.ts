@@ -100,7 +100,7 @@ export function readTable(table: ArrayLike<number>, d: number): number {
   const x = clamp(d, 0, 1) * 32;
   const i = Math.floor(x);
   const f = x - i;
-  return table[i] * (1 - f) + table[Math.min(32, i + 1)] * f;
+  return table[i]! * (1 - f) + table[Math.min(32, i + 1)]! * f;
 }
 
 // ------------------------------------------------------------------ layout
@@ -190,7 +190,7 @@ export function packCells(cols: number, rows: number, w: number, h: number): Blo
     const crowded = (c: number, r: number, s: number, pad: number) => {
       const x0 = Math.max(0, c - pad), x1 = Math.min(cols - 1, c + s - 1 + pad);
       const y0 = Math.max(0, r - pad), y1 = Math.min(rows - 1, r + s - 1 + pad);
-      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (taken[y * cols + x] >= 3) return true;
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (taken[y * cols + x]! >= 3) return true;
       return false;
     };
     let count = 0;
@@ -229,7 +229,7 @@ export function packCells(cols: number, rows: number, w: number, h: number): Blo
   }
 
   // the rest are singles
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (taken[r * cols + c] <= 1) put(c, r, 1);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (taken[r * cols + c]! <= 1) put(c, r, 1);
   return blocks;
 }
 
@@ -251,8 +251,8 @@ export function pickSwellTiles(cols: number, rows: number, tiles: readonly Block
       if (d < bestD) { bestD = d; best = t; }
     }
     if (!best) {
-      const id = owner[tr * cols + tc];
-      if (id >= 0 && tiles[id].span <= 2) best = tiles[id];
+      const id = owner[tr * cols + tc]!;
+      if (id >= 0 && tiles[id]!.span <= 2) best = tiles[id]!;
     }
     const b = best;
     if (b && !picked.some((p) => p.col === b.col && p.row === b.row)) picked.push({ col: b.col, row: b.row, span: b.span });
@@ -274,7 +274,7 @@ export function buildLayout(width: number, height: number, paletteCount = NATURE
     const ids: number[] = [];
     const add = (x: number, y: number) => {
       if (x < 0 || y < 0 || x >= cols || y >= rows) return;
-      const id = owner[y * cols + x];
+      const id = owner[y * cols + x]!;
       if (id >= 0 && !ids.includes(id)) ids.push(id);
     };
     for (let i = -1; i <= s; i++) { add(c + i, r - 1); add(c + i, r + s); }
@@ -294,8 +294,8 @@ export function buildLayout(width: number, height: number, paletteCount = NATURE
     const id = tiles.length;
     const seed = col * 19 + row * 37 + cols * 7 + rows * 13 + span * 5;
     const near = touching(col, row, span);
-    const kind = firstOpen(kinds, Math.floor(hashB(seed + 3) * kinds), 5, (k) => near.some((n) => tiles[n].kind === k));
-    const palette = firstOpen(paletteCount, Math.floor(hashB(seed + 9) * paletteCount), 1, (k) => near.some((n) => tiles[n].palette === k));
+    const kind = firstOpen(kinds, Math.floor(hashB(seed + 3) * kinds), 5, (k) => near.some((n) => tiles[n]!.kind === k));
+    const palette = firstOpen(paletteCount, Math.floor(hashB(seed + 9) * paletteCount), 1, (k) => near.some((n) => tiles[n]!.palette === k));
     tiles.push({
       id, col, row, span, kind, palette,
       phase: hashB(seed + 67) * TAU,
@@ -356,7 +356,7 @@ export function swellsAt(layout: Layout, time: number): Swell[] {
     const start = 0.35 + i * period;
     const age = time - start;
     if (age <= 0 || age >= SWELL_SECONDS) continue;
-    const t = list[i % list.length];
+    const t = list[i % list.length]!;
     if (out.some((o) => Math.abs(o.col - t.col) <= 5 && Math.abs(o.row - t.row) <= 5)) continue;
     out.push({ col: t.col, row: t.row, span: t.span, start, dur: SWELL_SECONDS, amount: SWELL_PX });
   }
@@ -377,9 +377,9 @@ export function flexBands(deltas: number[], start: number, span: number, amount:
   const grow = (amount * env) / span;
   const farGive = far.length > 0 ? -0.15 * amount * envLag : 0;
   const nearGive = -(amount * env + farGive * far.length) / near.length;
-  for (let i = 0; i < span; i++) deltas[start + i] += grow;
-  for (const i of near) deltas[i] += nearGive;
-  for (const i of far) deltas[i] += farGive;
+  for (let i = 0; i < span; i++) deltas[start + i]! += grow;
+  for (const i of near) deltas[i]! += nearGive;
+  for (const i of far) deltas[i]! += farGive;
 }
 
 /** Pixel edges of n bands of `size` px starting at `start`, each nudged by its delta. */
@@ -403,7 +403,7 @@ export function pickStragglers(layout: Layout, wakeById: ArrayLike<number>): Set
   for (const t of layout.tiles) {
     const ry = clamp(Math.floor(((t.row + t.span * 0.5) / layout.rows) * 3), 0, 2);
     const rx = clamp(Math.floor(((t.col + t.span * 0.5) / layout.cols) * 4), 0, 3);
-    regions[ry * 4 + rx].push(t);
+    regions[ry * 4 + rx]!.push(t);
   }
   const keep = new Set<number>();
   for (const group of regions) {
@@ -411,13 +411,13 @@ export function pickStragglers(layout: Layout, wakeById: ArrayLike<number>): Set
     group.sort((a, b) => {
       const sa = a.span <= 2 ? 0 : 1, sb = b.span <= 2 ? 0 : 1;
       if (sa !== sb) return sa - sb;
-      const fa = ICON_FAMILY[ICON_KINDS[a.kind]], fb = ICON_FAMILY[ICON_KINDS[b.kind]];
+      const fa = ICON_FAMILY[ICON_KINDS[a.kind]!], fb = ICON_FAMILY[ICON_KINDS[b.kind]!];
       if (fa !== fb) return fa - fb;
       const wa = (wakeById[a.id] || 0) > 0.25 ? 0 : 1, wb = (wakeById[b.id] || 0) > 0.25 ? 0 : 1;
       return wa - wb || a.rank - b.rank;
     });
     const n = Math.max(1, Math.round(group.length * 0.26));
-    for (let i = 0; i < n && i < group.length; i++) keep.add(group[i].id);
+    for (let i = 0; i < n && i < group.length; i++) keep.add(group[i]!.id);
   }
   return keep;
 }
@@ -648,7 +648,7 @@ export class BloomEngine {
       this.backdrop.outFromAlpha = this.backdrop.alpha; this.backdrop.outT = 0;
       const grid = this.grid;
       if (grid) {
-        for (let i = 0; i < grid.tiles.length; i++) if (!this.wake[i]) this.wake[i] = wakeAt(this.time, grid.tiles[i].wakeSeed, this.reduced);
+        for (let i = 0; i < grid.tiles.length; i++) if (!this.wake[i]) this.wake[i] = wakeAt(this.time, grid.tiles[i]!.wakeSeed, this.reduced);
       }
       const keep = grid ? pickStragglers(grid, this.wake) : new Set<number>();
       this.motion.forEach((m, i) => {
@@ -730,17 +730,17 @@ export class BloomEngine {
       this.motion = grid.tiles.map((t, i) => {
         const m = restingMotion(inFrom);
         m.inFromScale = inFromScale;
-        popIn(m, this.backdrop.inT, dur, reduced ? 0 : this.again ? this.dist[i] * 0.12 : this.dist[i] * POP_SPREAD + t.delay);
+        popIn(m, this.backdrop.inT, dur, reduced ? 0 : this.again ? this.dist[i]! * 0.12 : this.dist[i]! * POP_SPREAD + t.delay);
         return m;
       });
     } else {
-      for (let i = 0; i < grid.tiles.length; i++) this.wake[i] = wakeAt(this.time, grid.tiles[i].wakeSeed, reduced);
+      for (let i = 0; i < grid.tiles.length; i++) this.wake[i] = wakeAt(this.time, grid.tiles[i]!.wakeSeed, reduced);
       const keep = pickStragglers(grid, this.wake);
       this.motion = grid.tiles.map((t, i) => {
         const m = restingMotion(outFrom);
         m.outT = outT;
         m.linger = keep.has(i);
-        foldOut(m, t, this.dist[i], this.time, reduced);
+        foldOut(m, t, this.dist[i]!, this.time, reduced);
         return m;
       });
     }
@@ -824,9 +824,9 @@ export class BloomEngine {
       let done = this.cover(1) >= 1;
       const dur = reduced ? 0.25 : POP_SECONDS;
       for (let i = 0; i < this.motion.length; i++) {
-        const delay = reduced ? 0 : this.again ? this.dist[i] * 0.12 : this.dist[i] * POP_SPREAD + grid.tiles[i].delay;
-        popIn(this.motion[i], dt, dur, delay);
-        if (this.motion[i].alpha < 1) done = false;
+        const delay = reduced ? 0 : this.again ? this.dist[i]! * 0.12 : this.dist[i]! * POP_SPREAD + grid.tiles[i]!.delay;
+        popIn(this.motion[i]!, dt, dur, delay);
+        if (this.motion[i]!.alpha < 1) done = false;
       }
       this.paint();
       return !reduced || !done; // keeps running while open: the tiles breathe
@@ -840,9 +840,9 @@ export class BloomEngine {
     let brightest = bg.alpha;
     let lingering = false;
     for (let i = 0; i < this.motion.length; i++) {
-      const m = this.motion[i], tile = grid.tiles[i];
+      const m = this.motion[i]!, tile = grid.tiles[i]!;
       m.outT += dt;
-      foldOut(m, tile, this.dist[i], this.time, reduced);
+      foldOut(m, tile, this.dist[i]!, this.time, reduced);
       if (!reduced && m.linger && m.outT < tile.life) lingering = true;
       if (m.alpha > brightest) brightest = m.alpha;
     }
@@ -917,7 +917,7 @@ export class BloomEngine {
     const xs = bandEdges(grid.cols, grid.ox, grid.cell, colD);
     const ys = bandEdges(grid.rows, grid.oy, grid.cell, rowD);
     const rects: Rect[] = grid.tiles.map((t) => {
-      const x0 = xs[t.col], x1 = xs[t.col + t.span], y0 = ys[t.row], y1 = ys[t.row + t.span];
+      const x0 = xs[t.col]!, x1 = xs[t.col + t.span]!, y0 = ys[t.row]!, y1 = ys[t.row + t.span]!;
       const rw = Math.max(0, x1 - x0), rh = Math.max(0, y1 - y0), base = t.span * grid.cell;
       return { x0, y0, w: rw, h: rh, grow: (rw * rh) / (base * base), tile: t };
     });
@@ -932,7 +932,7 @@ export class BloomEngine {
       const wave = wakeAt(time, tile.wakeSeed, reduced);
       // every tile flashes awake as the wall opens, then settles into its own rhythm
       const flash = !reduced && this.state === 'active' && bgIn < 0.85
-        ? 0.68 * (1 - smootherstep(bgIn / 0.85)) * (1 - this.dist[tile.id] * 0.5) : 0;
+        ? 0.68 * (1 - smootherstep(bgIn / 0.85)) * (1 - this.dist[tile.id]! * 0.5) : 0;
       const a = Math.max(wave, floor, flash);
       this.wake[tile.id] = a;
       if (a * op < 0.02 || R.w < 8 || R.h < 8) continue;
@@ -941,7 +941,7 @@ export class BloomEngine {
       const k = reduced ? 0.48 : clamp(sh * 0.62 + swell * 0.45, 0.15, 1);
       const cx = R.x0 + R.w * 0.5, cy = R.y0 + R.h * 0.5;
       const pi = ((Math.trunc(tile.palette) % nPal) + nPal) % nPal;
-      const rgb = this.paletteRGB[pi];
+      const rgb = this.paletteRGB[pi]!;
       const calm = calmAt(cx / w, cy / h) * (this.state === 'fading' && m && m.linger ? 0.1 : 1);
       const iconAlpha = op * (1 - 0.45 * calm);
       if (this.quality < 2) {
@@ -968,8 +968,8 @@ export class BloomEngine {
       const lineA = 0.12, dotA = 0.18;
       ctx.strokeStyle = reduced || open ? `rgba(${ink}, ${(lineA * (reduced ? r0 : 1)).toFixed(3)})` : this.coverGradient(ctx, ink, lineA);
       ctx.beginPath();
-      for (const e of grid.vLines) { const x = xs[e.edge] + 0.5; ctx.moveTo(x, ys[e.start]); ctx.lineTo(x, ys[e.end]); }
-      for (const e of grid.hLines) { const y = ys[e.edge] + 0.5; ctx.moveTo(xs[e.start], y); ctx.lineTo(xs[e.end], y); }
+      for (const e of grid.vLines) { const x = xs[e.edge]! + 0.5; ctx.moveTo(x, ys[e.start]!); ctx.lineTo(x, ys[e.end]!); }
+      for (const e of grid.hLines) { const y = ys[e.edge]! + 0.5; ctx.moveTo(xs[e.start]!, y); ctx.lineTo(xs[e.end]!, y); }
       ctx.stroke();
       for (const R of rects) {
         const m = this.motion[R.tile.id];
@@ -979,12 +979,12 @@ export class BloomEngine {
         if (lit <= 0) continue;
         const alpha = (0.12 + 0.14 * clamp01((R.grow - 1) / 0.3)) * lit * lit * vis;
         if (alpha < 0.01) continue;
-        const [pr, pg, pb] = this.paletteRGB[R.tile.palette % nPal].primary;
+        const [pr, pg, pb] = this.paletteRGB[R.tile.palette % nPal]!.primary;
         ctx.strokeStyle = `rgba(${pr}, ${pg}, ${pb}, ${alpha.toFixed(3)})`;
         ctx.strokeRect(R.x0 + 0.5, R.y0 + 0.5, R.w, R.h);
       }
       ctx.fillStyle = reduced || open ? `rgba(${ink}, ${(dotA * (reduced ? r0 : 1)).toFixed(3)})` : this.coverGradient(ctx, ink, dotA);
-      for (const d of grid.dots) ctx.fillRect(xs[d.col] - 0.5, ys[d.row] - 0.5, 2, 2);
+      for (const d of grid.dots) ctx.fillRect(xs[d.col]! - 0.5, ys[d.row]! - 0.5, 2, 2);
       ctx.restore();
     }
 
@@ -1007,7 +1007,7 @@ export class BloomEngine {
     if (a <= 0.004) return;
     const tint = this.tinter(pi, sat);
     const iconTime = this.reduced ? tile.phase * 0.4 : this.time + tile.phase;
-    const draw = this.icons[ICON_KINDS[tile.kind]];
+    const draw = this.icons[ICON_KINDS[tile.kind]!];
     ctx.save();
     try {
       ctx.globalAlpha *= a;

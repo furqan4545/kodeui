@@ -62,20 +62,20 @@ export function createTinter(palettes: readonly Palette[], grey: Palette): Tinte
     const key = paletteIndex * 13 + step;
     const hit = cache[key];
     if (hit) return hit;
-    const c = rgb[paletteIndex];
+    const c = rgb[paletteIndex]!;
     const u = step / 12;
-    const mix = (from: RGB, to: RGB): RGB => [0, 1, 2].map((i) => Math.round(to[i] + (from[i] - to[i]) * u)) as RGB;
+    const mix = (from: RGB, to: RGB): RGB => [0, 1, 2].map((i) => Math.round(to[i]! + (from[i]! - to[i]!) * u)) as RGB;
     const prim = mix(c.p, g.p);
     const sec = mix(c.s, g.s);
     const acc = mix(c.a, g.a);
     const glow = mix(c.glow, g.glow);
-    const p = palettes[paletteIndex];
+    const p = palettes[paletteIndex]!;
     const colors = u >= 1
       ? { primary: p.primary, secondary: p.secondary, accent: p.accent }
       : { primary: rgbHex(prim), secondary: rgbHex(sec), accent: rgbHex(acc) };
     const ramp: RGB[] = [];
     for (let i = 0; i < 6; i++) {
-      ramp.push(i === 5 ? glow : ([0, 1, 2].map((k) => Math.round(prim[k] + (sec[k] - prim[k]) * (i / 4))) as RGB));
+      ramp.push(i === 5 ? glow : ([0, 1, 2].map((k) => Math.round(prim[k]! + (sec[k]! - prim[k]!) * (i / 4))) as RGB));
     }
     return (cache[key] = { colors, haloStrength: u * u, ramp, cache: new Array(6 * 33) });
   }) as Tinter;
@@ -89,7 +89,7 @@ export function rampColor(t: Tint, index: number, alpha: number): string {
   const key = index * 33 + a;
   const hit = t.cache[key];
   if (hit !== undefined) return hit;
-  const c = t.ramp[index];
+  const c = t.ramp[index]!;
   return (t.cache[key] = `rgba(${c[0]},${c[1]},${c[2]},${(a / 32).toFixed(4)})`);
 }
 /** Colour along the primary -> secondary ramp, pos 0..1. */

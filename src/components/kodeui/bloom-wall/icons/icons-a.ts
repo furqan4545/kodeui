@@ -118,10 +118,10 @@ function ringGrid(n: number) {
 function ring(ctx: CanvasRenderingContext2D, n: number, cx: number, cy: number, rad: number, wob: number, gap: number, stride: number) {
   const g = ringGrid(n);
   if (gap <= 0) {
-    ctx.moveTo(cx + g.c[0] * rad * (1 + g.w[0] * wob), cy + g.s[0] * rad * (1 + g.w[0] * wob));
+    ctx.moveTo(cx + g.c[0]! * rad * (1 + g.w[0]! * wob), cy + g.s[0]! * rad * (1 + g.w[0]! * wob));
     for (let j = stride; j < n; j += stride) {
-      const p = rad * (1 + g.w[j] * wob);
-      ctx.lineTo(cx + g.c[j] * p, cy + g.s[j] * p);
+      const p = rad * (1 + g.w[j]! * wob);
+      ctx.lineTo(cx + g.c[j]! * p, cy + g.s[j]! * p);
     }
     ctx.closePath();
     return;
@@ -134,8 +134,8 @@ function ring(ctx: CanvasRenderingContext2D, n: number, cx: number, cy: number, 
   edge(CRACK + gap, true);
   const j0 = Math.floor((gap / TAU) * n) + 1, j1 = Math.ceil(((TAU - gap) / TAU) * n) - 1;
   for (let j = j0; j <= j1; j += j === j1 ? 1 : Math.min(stride, j1 - j)) {
-    const p = rad * (1 + g.w[j] * wob);
-    ctx.lineTo(cx + g.c[j] * p, cy + g.s[j] * p);
+    const p = rad * (1 + g.w[j]! * wob);
+    ctx.lineTo(cx + g.c[j]! * p, cy + g.s[j]! * p);
   }
   edge(CRACK + TAU - gap, false);
 }
@@ -225,7 +225,7 @@ const treeRings: IconDraw = (ctx, r, time, k, t) => {
    counter-turning one, which makes the little loops of a real firefly's flight.
    Its light blinks, so the trail it leaves is a dashed streak, like a long-exposure photo. */
 interface Fly { hx: number; hy: number; a: number; w: number; p: number; b: number; q: number; blink: number; bp: number }
-const FLY_HOMES = [[-0.32, -0.34], [0.36, -0.3], [0.02, 0.0], [-0.4, 0.22], [0.42, 0.22]];
+const FLY_HOMES: readonly (readonly [number, number])[] = [[-0.32, -0.34], [0.36, -0.3], [0.02, 0.0], [-0.4, 0.22], [0.42, 0.22]];
 const FLIES: Fly[] = FLY_HOMES.map(([hx, hy], i) => ({
   hx, hy,
   a: 0.16 + 0.05 * hashA(i * 7.31 + 0.1),
@@ -275,7 +275,7 @@ const fireflies: IconDraw = (ctx, r, time, k, t) => {
     ctx.strokeStyle = grad(t, 1 - f, (0.2 + 0.76 * f) * (0.86 + 0.14 * k));
     ctx.beginPath();
     for (let i = 0; i < count; i++) {
-      const fly = FLIES[i];
+      const fly = FLIES[i]!;
       for (let j = 0; j <= m; j++) {
         const sj = time - (j / m) * span;
         TRAIL[3 * j] = flyX(fly, sj) * r;
@@ -284,11 +284,11 @@ const fireflies: IconDraw = (ctx, r, time, k, t) => {
       }
       let pen = false;
       for (let j = 0; j < m; j++) {
-        const lit = Math.min(TRAIL[3 * j + 2], TRAIL[3 * j + 5]);
+        const lit = Math.min(TRAIL[3 * j + 2]!, TRAIL[3 * j + 5]!);
         const fade = 1 - j / m;
         if (lit < 0.3 || bucket((0.12 + 0.88 * fade) * (0.6 + 0.4 * lit)) !== b) { pen = false; continue; }
-        if (!pen) { ctx.moveTo(TRAIL[3 * j], TRAIL[3 * j + 1]); pen = true; }
-        ctx.lineTo(TRAIL[3 * j + 3], TRAIL[3 * j + 4]);
+        if (!pen) { ctx.moveTo(TRAIL[3 * j]!, TRAIL[3 * j + 1]!); pen = true; }
+        ctx.lineTo(TRAIL[3 * j + 3]!, TRAIL[3 * j + 4]!);
       }
     }
     ctx.stroke();
@@ -302,7 +302,7 @@ const fireflies: IconDraw = (ctx, r, time, k, t) => {
     ctx.fillStyle = g;
     const base = ctx.globalAlpha;
     for (let i = 0; i < count; i++) {
-      const fly = FLIES[i];
+      const fly = FLIES[i]!;
       const light = flyLight(fly, time);
       if (light < 0.05) continue;
       const x = flyX(fly, time) * r, y = flyY(fly, time) * r;
@@ -322,7 +322,7 @@ const fireflies: IconDraw = (ctx, r, time, k, t) => {
       ctx.fillStyle = layer === 0 ? grad(t, 0, (g ? 0.4 : 0.14) * (0.85 + 0.2 * k)) : grad(t, 0, g ? 1 : 0.5);
       ctx.beginPath();
       for (let i = 0; i < count; i++) {
-        const fly = FLIES[i];
+        const fly = FLIES[i]!;
         const light = flyLight(fly, time);
         if ((light > 0.5 ? 1 : 0) !== g) continue;
         const x = flyX(fly, time) * r, y = flyY(fly, time) * r;
@@ -452,11 +452,11 @@ function sphere(n: number) {
   }
   return (SPHERES[n] = s);
 }
-const FAN3 = [-0.75, 0, 0.75].map((a) => [Math.cos(a), Math.sin(a)]);
-const FAN5 = [-0.95, -0.48, 0, 0.48, 0.95].map((a) => [Math.cos(a), Math.sin(a)]);
+const FAN3 = [-0.75, 0, 0.75].map((a): [number, number] => [Math.cos(a), Math.sin(a)]);
+const FAN5 = [-0.95, -0.48, 0, 0.48, 0.95].map((a): [number, number] => [Math.cos(a), Math.sin(a)]);
 
 /** A loose seed: a short body hanging from a parachute of fine rays. */
-function seed(ctx: CanvasRenderingContext2D, x: number, y: number, ang: number, size: number, fan: number[][]) {
+function seed(ctx: CanvasRenderingContext2D, x: number, y: number, ang: number, size: number, fan: [number, number][]) {
   const ux = Math.cos(ang), uy = Math.sin(ang);
   ctx.moveTo(x, y);
   ctx.lineTo(x - ux * size * 1.25, y - uy * size * 1.25);
@@ -498,7 +498,7 @@ const dandelion: IconDraw = (ctx, r, time, k, t) => {
     ctx.strokeStyle = grad(t, 1 - f, (0.14 + 0.74 * f * f) * (0.85 + 0.15 * k));
     ctx.beginPath();
     for (let i = 0; i < n; i++) {
-      const x0 = pts[3 * i], y0 = pts[3 * i + 1], z0 = pts[3 * i + 2];
+      const x0 = pts[3 * i]!, y0 = pts[3 * i + 1]!, z0 = pts[3 * i + 2]!;
       const x1 = x0 * cs + z0 * ss, z1 = -x0 * ss + z0 * cs;
       const y2 = y0 * ct - z1 * st, z2 = y0 * st + z1 * ct;
       if (bucket((z2 + 1) * 0.5) !== b) continue;
@@ -663,7 +663,7 @@ const wave: IconDraw = (ctx, r, time, k, t) => {
 
 /* -------------------------------------------------------------- honeycomb */
 
-const HEX: number[][] = [];
+const HEX: [number, number][] = [];
 for (let i = 0; i < 6; i++) HEX.push([Math.cos(Math.PI / 6 + (i * Math.PI) / 3), Math.sin(Math.PI / 6 + (i * Math.PI) / 3)]);
 /** Cells of a round comb patch, in cell units (centre distance from the middle in `d`). */
 const COMB: Record<string, { x: number; y: number; d: number; id: number }[]> = {};
@@ -704,8 +704,8 @@ const honeycomb: IconDraw = (ctx, r, time, k, t) => {
       const w = 0.5 + 0.5 * Math.sin(((x * dx + y * dy) / r) * 2.6 - time * 1.5);
       const edge = 1 - smoothstep(reach - 1.3, reach + 0.2, c.d);
       if (bucket((0.15 + 0.85 * w * w * w) * edge) !== b) continue;
-      ctx.moveTo(x + HEX[0][0] * inner, y + HEX[0][1] * inner);
-      for (let i = 1; i < 6; i++) ctx.lineTo(x + HEX[i][0] * inner, y + HEX[i][1] * inner);
+      ctx.moveTo(x + HEX[0]![0] * inner, y + HEX[0]![1] * inner);
+      for (let i = 1; i < 6; i++) ctx.lineTo(x + HEX[i]![0] * inner, y + HEX[i]![1] * inner);
       ctx.closePath();
     }
     ctx.fill();
@@ -719,8 +719,8 @@ const honeycomb: IconDraw = (ctx, r, time, k, t) => {
       const outer = c.d > reach - 1.2 ? 0 : 1;
       if (outer !== g) continue;
       const x = c.x * h, y = c.y * h;
-      ctx.moveTo(x + HEX[0][0] * h, y + HEX[0][1] * h);
-      for (let i = 1; i < 6; i++) ctx.lineTo(x + HEX[i][0] * h, y + HEX[i][1] * h);
+      ctx.moveTo(x + HEX[0]![0] * h, y + HEX[0]![1] * h);
+      for (let i = 1; i < 6; i++) ctx.lineTo(x + HEX[i]![0] * h, y + HEX[i]![1] * h);
       ctx.closePath();
     }
     ctx.stroke();
@@ -751,11 +751,11 @@ const HP = new Float64Array(HEART.length);
 /** One leaf along the current turn, length `L`; `sc` shrinks it around its middle (the inner contour). */
 function heart(ctx: CanvasRenderingContext2D, L: number, sc = 1) {
   for (let i = 0; i < HEART.length; i += 2) {
-    const x = (0.5 + (HEART[i] - 0.5) * sc) * L, y = HEART[i + 1] * sc * L;
+    const x = (0.5 + (HEART[i]! - 0.5) * sc) * L, y = HEART[i + 1]! * sc * L;
     HP[i] = X(x, y); HP[i + 1] = Y(x, y);
   }
-  ctx.moveTo(HP[0], HP[1]);
-  for (let i = 2; i < HP.length; i += 6) ctx.bezierCurveTo(HP[i], HP[i + 1], HP[i + 2], HP[i + 3], HP[i + 4], HP[i + 5]);
+  ctx.moveTo(HP[0]!, HP[1]!);
+  for (let i = 2; i < HP.length; i += 6) ctx.bezierCurveTo(HP[i]!, HP[i + 1]!, HP[i + 2]!, HP[i + 3]!, HP[i + 4]!, HP[i + 5]!);
 }
 
 const clover: IconDraw = (ctx, r, time, k, t) => {

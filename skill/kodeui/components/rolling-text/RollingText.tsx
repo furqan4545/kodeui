@@ -70,8 +70,8 @@ export const RollingText = forwardRef<HTMLSpanElement, RollingTextProps>(functio
       if (next === measured) return;
       measured = next;
       const plan = planRoll(widths, duration);
-      (anims[0].effect as KeyframeEffect | null)?.setKeyframes(plan.window);
-      (anims[1].effect as KeyframeEffect | null)?.setKeyframes(plan.track);
+      (anims[0]!.effect as KeyframeEffect | null)?.setKeyframes(plan.window);
+      (anims[1]!.effect as KeyframeEffect | null)?.setKeyframes(plan.track);
     };
 
     start();

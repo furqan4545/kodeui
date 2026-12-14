@@ -42,7 +42,7 @@ export function planRoll(widths: number[], cycle = ROLL_CYCLE): RollPlan {
   if (n < 2) {
     return { duration: Math.max(1, cycle * 1000), window: [{ paddingRight: '0px' }, { paddingRight: '0px' }], track: [{ transform: lines(0) }, { transform: lines(0) }] };
   }
-  if (n === 2) return planPair(widths[1] - widths[0], cycle);
+  if (n === 2) return planPair(widths[1]! - widths[0]!, cycle);
   return planMany(widths, cycle);
 }
 
@@ -68,7 +68,7 @@ function planMany(widths: number[], cycle: number): RollPlan {
   const n = widths.length;
   const unit = cycle / 8;            // 1 s at the default cycle
   const total = (cycle / 2) * n;     // seconds per iteration
-  const off = (i: number) => (i % n === 0 ? 0 : widths[i] - widths[0]);
+  const off = (i: number) => (i % n === 0 ? 0 : widths[i]! - widths[0]!);
   const win: Array<[number, number]> = [[0, 0]];
   const trk: Array<[number, number]> = [[0, 0]];
   for (let k = 0; k < n; k++) {
