@@ -26,7 +26,7 @@ export const ENTRIES: Entry[] = [
     blurb: 'Set it up in Claude Code, in the Claude app, or copy components by hand.',
     load: () => import('../demos/InstallDemo') },
   { id: 'showcase', name: 'Showcase', group: 'Start', kind: 'kit',
-    blurb: 'An example app built from every component. Hover the chip above the title.',
+    blurb: 'An example app built from the kit. Hover the chip above the title.',
     load: () => import('../demos/ShowcaseDemo') },
 
   { id: 'bloom-wall', name: 'Bloom Wall', group: 'Backgrounds', kind: 'study',
@@ -45,6 +45,9 @@ export const ENTRIES: Entry[] = [
   { id: 'aurora-input', name: 'Aurora Input', group: 'Cards and inputs', kind: 'study',
     blurb: 'A prompt box with an aurora light on its border that moves to a new spot every 3 seconds.',
     load: () => import('../demos/AuroraInputDemo') },
+  { id: 'theme-switch', name: 'Theme Switch', group: 'Cards and inputs', kind: 'kit',
+    blurb: 'A light and dark switch. The pixel moon breaks apart and lands as a sun, and the page follows the knob as you drag it.',
+    load: () => import('../demos/ThemeSwitchDemo') },
 
   { id: 'launch-chip', name: 'Launch Chip', group: 'Text', kind: 'study',
     blurb: 'An announcement pill: a light wipes across it, tiny icons drift and fade, then it settles into a badge.',

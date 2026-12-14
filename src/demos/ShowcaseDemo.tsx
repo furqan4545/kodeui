@@ -202,9 +202,9 @@ export default function ShowcaseDemo() {
             ))}
           </div>
           <div className="ku-show-promo">
-            <GlowCard aria-label="KodeUI 1.0: 11 design components, free">
+            <GlowCard aria-label="KodeUI 1.0: 12 design components, free">
               <GlowCardTitle>KodeUI 1.0</GlowCardTitle>
-              <GlowCardText>11 design components, free</GlowCardText>
+              <GlowCardText>12 design components, free</GlowCardText>
             </GlowCard>
           </div>
           <div className="ku-show-bottom" aria-hidden="true">
@@ -235,7 +235,7 @@ export default function ShowcaseDemo() {
                       ref={chipRef}
                       className="ku-show-chip"
                       label="KodeUI 1.0 is here"
-                      secondaryLabel="11 design components, free"
+                      secondaryLabel="12 design components, free"
                       word="Bloom"
                       badge="1"
                       intro="grid"
@@ -309,7 +309,7 @@ export function Home() {
       <GlassReveal active={on} style={{ position: 'relative', zIndex: 1 }}>
         <div style={{ position: 'relative' }}>
           <Glass step={1} kind="chip" as={LaunchChip} ref={chip}
-            label="KodeUI 1.0 is here" secondaryLabel="11 design components, free"
+            label="KodeUI 1.0 is here" secondaryLabel="12 design components, free"
             word="Bloom" badge="1" intro="grid" delay={0.4}
             style={{ position: 'absolute', bottom: 'calc(100% + 24px)', left: '50%', transform: 'translateX(-50%)' }}
             onMouseEnter={() => { setFast(false); setOn(true); }}

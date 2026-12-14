@@ -1,11 +1,11 @@
 ---
 name: kodeui
-description: Install KodeUI (kodeui.com) design components into a React or Next.js app. 11 polished motion components with a dark "forest at night" look - Bloom Wall (a wall of glowing tiles that grows out of a button on hover), Ring Reveal, Glass Reveal (UI turns to frosted glass), Glow Card (spinning glowing border), Aurora Input (prompt box with a moving aurora border light), Launch Chip (animated "new feature" pill), Rolling Text, Blur-in Text, Voice Input (mic with a voice-reactive glow and voice notes), Voice Note and useLiveTranscript. Use this skill whenever the user mentions KodeUI or kodeui.com, or asks for a glowing or animated input / prompt box / chat composer, a card with a glowing or rotating gradient border, a voice or mic input that glows while you speak, an announcement or "what's new" pill, a blur-in hero headline, a frosted glass hover effect, an animated hover background, or wants their app to look like a premium AI product - even if they never say "KodeUI".
+description: Install KodeUI (kodeui.com) design components into a React or Next.js app. 12 motion components with a dark "forest at night" look - Bloom Wall (glowing tiles that grow out of a button on hover), Ring Reveal, Glass Reveal (UI turns to frosted glass), Glow Card (spinning glowing border), Aurora Input (prompt box with a moving border light), Theme Switch (moon turns into a sun), Launch Chip (animated "new feature" pill), Rolling Text, Blur-in Text, Voice Input (mic with a voice-reactive glow), Voice Note and useLiveTranscript. Use this skill whenever the user mentions KodeUI or kodeui.com, or asks for a glowing or animated input / prompt box / chat composer, a card with a glowing or rotating gradient border, a dark mode toggle or theme switch, a voice or mic input that glows while you speak, an announcement or "what's new" pill, a blur-in hero headline, a frosted glass hover effect, an animated hover background, or wants their app to look like a premium AI product - even if they never say "KodeUI".
 ---
 
 # KodeUI
 
-KodeUI is a free kit of 11 React design components. They are not an npm package: the source is
+KodeUI is a free kit of 12 React design components. They are not an npm package: the source is
 copied into the user's project (like shadcn/ui), so they own it and can change it. Every
 component is one self-contained folder with its own CSS, works in React 18 and 19, is safe for
 server rendering, follows `prefers-reduced-motion`, and needs no CSS framework.
@@ -23,6 +23,7 @@ through props and CSS variables. Rewriting their internals almost always makes t
 | `glass-reveal` | `GlassReveal`, `Glass` | Buttons, pills and panels turn to frosted glass in 4 staggered steps | `references/glass-reveal.md` |
 | `glow-card` | `GlowCard` | A card (upgrade, promo, pricing, feature) with a slow spinning four-colour border glow | `references/glow-card.md` |
 | `aurora-input` | `AuroraInput` | A chat / prompt / search box whose border light moves every 3 s | `references/aurora-input.md` |
+| `theme-switch` | `ThemeSwitch` | A light / dark mode switch to click or drag; the page's colours can follow the knob | `references/theme-switch.md` |
 | `launch-chip` | `LaunchChip` | A "new feature" pill with a splash intro and a label that rolls to a second line | `references/launch-chip.md` |
 | `rolling-text` | `RollingText` | Text that rolls up to the next line and back, width following | `references/rolling-text.md` |
 | `blur-in-text` | `BlurInText` | A headline whose words arrive one by one out of a blur | `references/blur-in-text.md` |
@@ -71,7 +72,7 @@ composer, a sidebar promo) are in `references/recipes.md`.
    `references/frameworks.md`.
 
 6. **Make it theirs.** Change words, sizes and colours through props and CSS variables, not by
-   editing the motion. Colour props exist on the card, the input, the voice glow and the wall;
+   editing the motion. Colour props exist on the card, the input, the theme switch, the voice glow and the wall;
    the `--ku-*` variables tune the rest. `references/theming.md` shows both, including how to
    match the user's brand colours.
 
@@ -103,3 +104,4 @@ composer, a sidebar promo) are in `references/recipes.md`.
   Tailwind.
 - **Dark surfaces.** The look is designed for dark backgrounds (`--ku-panel #0e1712`). On a light
   page, put the component on a dark section or card, or tell the user it was made for dark UI.
+  Theme Switch is the exception: it has a night look and a day look, and is made for both.

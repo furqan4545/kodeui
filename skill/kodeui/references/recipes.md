@@ -75,3 +75,15 @@ an existing pill when the splash is too much.
 ## Focus mode behind a card
 `node add.mjs ring-reveal glass-reveal`: hovering a card opens a dark ring from it, and the rest
 of the page goes to glass.
+
+## Dark mode switch in the header
+`node add.mjs theme-switch`, then in the header, at the height of the buttons next to it:
+
+```tsx
+<ThemeSwitch theme={theme} onThemeChange={setTheme} follow="page" size={32} />
+```
+
+`follow="page"` puts `--ku-daylight` (0 = night, 1 = day) on `<html>` while the knob moves. Mix the page's
+background and text with it and they change under the finger. `references/theme-switch.md` has the CSS, with
+the two lines that stop a dark flash on load, and shows how to connect the theme the app already has (a `dark`
+class, next-themes).

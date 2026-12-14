@@ -1,9 +1,9 @@
 # KodeUI
 
-KodeUI is a free kit of 11 design components that Claude can install with the colours of a forest at night: a wall of
+KodeUI is a free kit of 12 design components that Claude can install with the colours of a forest at night: a wall of
 glowing nature tiles that grows out of a button, a ring that darkens the page, panels that turn to frosted glass,
-a card with a light running round its border, a prompt box with a moving aurora, an announcement chip, rolling and
-blur-in text, and a voice input that glows while you speak. Every component is one folder of plain TypeScript and
+a card with a light running round its border, a prompt box with a moving aurora, a theme switch whose moon turns into
+a sun, an announcement chip, rolling and blur-in text, and a voice input that glows while you speak. Every component is one folder of plain TypeScript and
 CSS that you copy into your own app. This repo is the showcase site: a sidebar lists the components on the left,
 and the live demo of the chosen one runs on the right.
 
@@ -45,7 +45,7 @@ The blog page, the sitemap and the share card update themselves. A live demo is 
 (`name.html` and `name.js`), placed in the text with `<!-- demo:name -->` ... `<!-- /demo -->`. See it with
 `npm run build && npm run preview`.
 
-## The 11 components
+## The 12 components
 
 | Component | Folder | What it does |
 |---|---|---|
@@ -54,6 +54,7 @@ The blog page, the sitemap and the share card update themselves. A live demo is 
 | Glass Reveal | `glass-reveal/` | Turns the panels inside it to frosted glass one stagger step after another while something glows behind them. |
 | Glow Card | `glow-card/` | A card with a slow light spinning round its 1 px border and a soft glow behind it; it spins faster on hover. |
 | Aurora Input | `aurora-input/` | A prompt box whose aurora border light glides to a new spot every 3 seconds. |
+| Theme Switch | `theme-switch/` | A light / dark switch you can click or drag: a pixel moon breaks apart and lands as a sun, a light runs round the knob, and the page's colours can follow it. |
 | Launch Chip | `launch-chip/` | An announcement pill: a light wipes across it, tiny nature icons drift and fade, then it settles into a badge and rolls its label. |
 | Rolling Text | `rolling-text/` | Text that rolls up to a second line and back while its pill grows or shrinks to fit. |
 | Blur-in Text | `blur-in-text/` | Headline words that arrive one by one out of a blur. |
@@ -75,7 +76,7 @@ All of them live in `src/components/kodeui/`.
 
    <GlowCard onClick={() => openReleaseNotes()}>
      <GlowCardTitle>KodeUI 1.0</GlowCardTitle>
-     <GlowCardText>11 design components, free</GlowCardText>
+     <GlowCardText>12 design components, free</GlowCardText>
    </GlowCard>
    ```
 

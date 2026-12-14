@@ -40,6 +40,14 @@
       "summary": "A prompt box with an aurora light on its border that moves to a new spot every 3 seconds, plus an action row.",
       "aliases": ["input", "prompt box", "chat input", "composer", "glowing input"]
     },
+    "theme-switch": {
+      "name": "Theme Switch",
+      "exports": ["ThemeSwitch"],
+      "requires": [],
+      "npm": [],
+      "summary": "A light / dark mode switch: a pixel moon breaks apart and lands as a sun while a light runs round the knob. Click it or drag it; the page's colours can follow the knob.",
+      "aliases": ["switch", "toggle", "theme toggle", "dark mode", "dark mode toggle", "light mode", "day night switch"]
+    },
     "launch-chip": {
       "name": "Launch Chip",
       "exports": ["LaunchChip"],

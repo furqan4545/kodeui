@@ -30,7 +30,7 @@ export default function RollingTextDemo() {
     <div style={stage} key={`${loop}-${delay}-${duration}`}>
       <span style={pill}>
         <span style={mark}><Logo size={18} title="" /></span>
-        <RollingText items={['KodeUI 1.0 is here', '11 design components, free']} delay={delay} duration={duration} loop={loop} />
+        <RollingText items={['KodeUI 1.0 is here', '12 design components, free']} delay={delay} duration={duration} loop={loop} />
       </span>
       <div style={sentence}>
         <span>Made for</span>
@@ -49,7 +49,7 @@ export const usage = `
 import { RollingText } from './kodeui/rolling-text';
 
 <span className="my-pill">
-  <RollingText items={['KodeUI 1.0 is here', '11 design components, free']} loop />
+  <RollingText items={['KodeUI 1.0 is here', '12 design components, free']} loop />
 </span>
 `;
 

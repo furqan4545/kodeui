@@ -5,7 +5,7 @@
  * Params:
  *   ?intro=splash|grid|none   which intro plays (default grid: the timing used with a Bloom Wall intro)
  *   ?delay=<s>                seconds before the chip enters (default 0.4)
- *   ?secondary=<text>         the line the label rolls to (default "11 design components, free");
+ *   ?secondary=<text>         the line the label rolls to (default "12 design components, free");
  *                             a shorter one shows the narrowing variant
  */
 import type { CSSProperties } from 'react';
@@ -27,7 +27,7 @@ export default function LaunchChipDemo() {
   const raw = params.get('intro');
   const intro = raw === 'splash' || raw === 'none' ? raw : 'grid';
   const delay = num(params.get('delay'), 0.4);
-  const secondary = params.get('secondary') || '11 design components, free';
+  const secondary = params.get('secondary') || '12 design components, free';
 
   return (
     <div style={scroller} key={`${intro}-${delay}-${secondary}`}>
@@ -63,7 +63,7 @@ import { LaunchChip } from './kodeui/launch-chip';
 
 <LaunchChip
   label="KodeUI 1.0 is here"
-  secondaryLabel="11 design components, free"
+  secondaryLabel="12 design components, free"
   word="Bloom"
   badge="1"
   intro="splash"        // or "grid" with a Bloom Wall, or "none"

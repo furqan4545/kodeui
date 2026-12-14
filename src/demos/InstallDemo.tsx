@@ -95,7 +95,7 @@ export default function InstallDemo() {
     <div className="sc-install">
       <style>{CSS}</style>
       <div className="sc-install-in">
-        <BlurInText as="h2" text="Give your Claude all 11 components" />
+        <BlurInText as="h2" text="Give your Claude all 12 components" />
         <p className="sc-install-lede">One command installs the KodeUI skill. Then you just ask Claude for what you want, and it adds the component to your app.</p>
 
         <div className="sc-install-cmd"><GlowCopy text={INSTALL_COMMAND} size="lg" prompt /></div>
@@ -112,7 +112,7 @@ export default function InstallDemo() {
 
         <h3>How it works</h3>
         <div className="sc-steps">
-          <div className="sc-step"><b>Run the command</b><p>It installs the KodeUI skill: all 11 components, an install script and a guide for each one.</p></div>
+          <div className="sc-step"><b>Run the command</b><p>It installs the KodeUI skill: all 12 components, an install script and a guide for each one.</p></div>
           <div className="sc-step"><b>Open Claude Code</b><p>In your React or Next.js project. Already open? Start a new session so it sees the skill.</p></div>
           <div className="sc-step"><b>Ask for a component</b><p>Claude copies the source into your project, installs what it needs, wires it in and matches your colours.</p></div>
         </div>

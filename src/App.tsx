@@ -166,7 +166,7 @@ export default function App() {
           </nav>
           <div className="sc-side-foot">
             <GlowCopy text={INSTALL_COMMAND} size="sm" />
-            <span>kodeui.com · 11 components, free</span>
+            <span>kodeui.com · 12 components, free</span>
           </div>
         </aside>
 

@@ -3,7 +3,7 @@
 //   cli/skill/kodeui                              the copy inside the npm package (npx kodeui)
 //   public/kodeui.skill                           the zip for Claude.ai / the Claude app (kodeui.com/kodeui.skill)
 // Run: npm run skill
-import { cpSync, rmSync, mkdirSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { cpSync, rmSync, mkdirSync, readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +13,13 @@ const skill = join(root, 'skill', 'kodeui');
 const from = join(root, 'src', 'components', 'kodeui');
 const to = join(skill, 'components');
 const junk = (p) => /\.DS_Store$|\s\d+(\.\w+)?$/.test(p);
+
+// Claude refuses a skill whose description is longer than this
+const description = /^description: (.*)$/m.exec(readFileSync(join(skill, 'SKILL.md'), 'utf8'))?.[1] ?? '';
+if (!description || description.length > 1024) {
+  console.error(`skill/kodeui/SKILL.md: the description is ${description.length} characters, the limit is 1024`);
+  process.exit(1);
+}
 
 // 1. components + tokens into the skill
 rmSync(to, { recursive: true, force: true });

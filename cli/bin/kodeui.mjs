@@ -75,7 +75,7 @@ function help() {
   npx kodeui@latest                  Install the KodeUI skill for Claude Code (all projects)
   npx kodeui@latest --project        Install it in this project only (.claude/skills/kodeui)
   npx kodeui@latest add <names...>   Copy components into this project yourself
-  npx kodeui@latest list             List the 11 components
+  npx kodeui@latest list             List the 12 components
   npx kodeui@latest uninstall        Remove the skill (--project for this project's copy)
 `);
 }

@@ -26,7 +26,7 @@ export default function BlurInTextDemo() {
   return (
     <div style={stage} key={key}>
       <BlurInText as="h2" text="Build your ideas with KodeUI" stagger={stagger} duration={duration} blur={blur} delay={delay} style={headline} />
-      <BlurInText as="p" text="Eleven glowing pieces for React, free to copy into your app." stagger={stagger / 2} duration={duration} blur={blur / 2} delay={delay + 0.5} style={subline} />
+      <BlurInText as="p" text="Twelve glowing pieces for React, free to copy into your app." stagger={stagger / 2} duration={duration} blur={blur / 2} delay={delay + 0.5} style={subline} />
     </div>
   );
 }

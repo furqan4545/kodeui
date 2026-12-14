@@ -1,6 +1,6 @@
 # KodeUI
 
-Design components Claude can install. **One command gives Claude Code all 11 KodeUI components:**
+Design components Claude can install. **One command gives Claude Code all 12 KodeUI components:**
 
 ```bash
 npx kodeui@latest
@@ -26,6 +26,6 @@ it needs, wires it in and matches your colours.
 **Claude.ai or the Claude app chat:** download [kodeui.skill](https://kodeui.com/kodeui.skill) and upload it in
 Settings → Capabilities → Skills.
 
-Components: Bloom Wall, Ring Reveal, Glass Reveal, Glow Card, Aurora Input, Launch Chip, Rolling Text,
+Components: Bloom Wall, Ring Reveal, Glass Reveal, Glow Card, Aurora Input, Theme Switch, Launch Chip, Rolling Text,
 Blur-in Text, Voice Input, Voice Note, useLiveTranscript. See them at [kodeui.com](https://kodeui.com).
 Needs React 18 or newer.

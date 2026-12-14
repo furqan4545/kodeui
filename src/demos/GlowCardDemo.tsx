@@ -83,9 +83,9 @@ export default function GlowCardDemo() {
             </div>
   
             <div className="ku-demo-gc-promo" ref={card} onMouseEnter={() => setFound(true)} onFocus={() => setFound(true)}>
-              <GlowCard hovered={hovered} aria-label="KodeUI 1.0: 11 design components, free">
+              <GlowCard hovered={hovered} aria-label="KodeUI 1.0: 12 design components, free">
                 <GlowCardTitle>KodeUI 1.0</GlowCardTitle>
-                <GlowCardText>11 design components, free. Copy them into your app.</GlowCardText>
+                <GlowCardText>12 design components, free. Copy them into your app.</GlowCardText>
               </GlowCard>
             </div>
             <div className="ku-demo-gc-bottom" aria-hidden="true">
@@ -122,7 +122,7 @@ import { GlowCard, GlowCardTitle, GlowCardText } from './kodeui/glow-card';
 
 <GlowCard onClick={() => openReleaseNotes()}>
   <GlowCardTitle>KodeUI 1.0</GlowCardTitle>
-  <GlowCardText>11 design components, free. Copy them into your app.</GlowCardText>
+  <GlowCardText>12 design components, free. Copy them into your app.</GlowCardText>
 </GlowCard>
 
 // options: as="a" href="/notes", colors={[c1, c2, c3, c4]}, spin={40}, hoverSpin={8}, radius={16}, hovered

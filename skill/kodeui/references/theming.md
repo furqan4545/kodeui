@@ -10,6 +10,7 @@ Change the look in two ways.
 | Glow Card | `colors` (4) | `colors={['#7c3aed', '#ec4899', '#f59e0b', '#06b6d4']}` |
 | Aurora Input / Voice Input | `colors` | `colors={['#22d3ee', '#a78bfa', '#f472b6', '#34d399']}` |
 | Voice Input | `glowColors` | centre first, then pairs outward (up to 7) |
+| Theme Switch | `moonlight`, `sunlight` | `moonlight="#a78bfa" sunlight="#fb923c"` |
 | Bloom Wall | `palettes` | `[{ id: 'violet', name: 'Violet', primary: '#a78bfa', secondary: '#f472b6', accent: '#22d3ee', glow: '#a78bfa' }, …]` |
 | Ring Reveal | `color` | the backdrop colour |
 
@@ -34,7 +35,9 @@ or main entry) and edit the values, or set the same variables in the user's own 
 
 Component surfaces have their own variables too (set them on the component's `className` or a
 parent): Glow Card `--ku-glow-card-bg`, `--ku-glow-card-bg-hover`, `--ku-glow-card-neutral`;
-Aurora Input and Voice Input `--ku-aurora-input-bg`, `--ku-aurora-input-neutral`. Text uses
+Aurora Input and Voice Input `--ku-aurora-input-bg`, `--ku-aurora-input-neutral`; Theme Switch
+`--ku-theme-switch-moonlight`, `--ku-theme-switch-sunlight` and, when the `size` prop is left out,
+`--ku-theme-switch-size` (handy for a smaller switch on phones). Text uses
 `--ku-text*` and focus rings use `--ku-fern`.
 
 Scope them to a section (`.my-hero { --ku-panel: #0b0b14; }`) to theme one area only.

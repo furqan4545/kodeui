@@ -1,7 +1,7 @@
 {
   "name": "kodeui",
-  "version": "0.1.0",
-  "description": "KodeUI: design components Claude can install. One command gives Claude Code all 11 components.",
+  "version": "0.2.0",
+  "description": "KodeUI: design components Claude can install. One command gives Claude Code all 12 components.",
   "license": "MIT",
   "author": "Ali Furqan (https://kodeui.com)",
   "repository": {
